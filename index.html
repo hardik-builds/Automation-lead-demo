@@ -3,94 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ASH Solutions | WhatsApp AI Lead Automation Demo</title>
+  <title>Nexus Coworking | Aura AI Tour Booking Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --wa-bg: #0b141a;
-      --wa-header: #202c33;
-      --wa-incoming: #202c33;
-      --wa-outgoing: #005c4b;
-      --wa-input-bg: #202c33;
-      --wa-input-field: #2a3942;
-      --wa-text: #e9edef;
-      --wa-text2: #8696a0;
-      --wa-accent: #00a884;
-      --wa-accent2: #008f70;
-      --wa-tick: #53bdeb;
-      --wa-gold: #ffd700;
-      --wa-purple: #a855f7;
-      --wa-red: #ef4444;
-      --wa-border: rgba(134,150,160,0.18);
-      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: 'Fira Code', monospace;
-    }
-
-    /* ===== LIGHT THEME ===== */
-    html.light {
-      --wa-bg: #efeae2;
-      --wa-header: #008069;
-      --wa-incoming: #ffffff;
-      --wa-outgoing: #d9fdd3;
-      --wa-input-bg: #f0f2f5;
-      --wa-input-field: #ffffff;
-      --wa-text: #111b21;
-      --wa-text2: #54656f;
-      --wa-accent: #008069;
-      --wa-accent2: #006a56;
-      --wa-tick: #53bdeb;
-      --wa-gold: #b8860b;
-      --wa-purple: #7c3aed;
-      --wa-red: #dc2626;
-      --wa-border: rgba(0,0,0,0.12);
-    }
-
+    :root{--wa-bg:#0b141a;--wa-header:#202c33;--wa-incoming:#202c33;--wa-outgoing:#005c4b;--wa-input-bg:#202c33;--wa-input-field:#2a3942;--wa-text:#e9edef;--wa-text2:#8696a0;--wa-accent:#00a884;--wa-accent2:#008f70;--wa-tick:#53bdeb;--wa-gold:#ffd700;--wa-purple:#a855f7;--wa-red:#ef4444;--wa-border:rgba(134,150,160,0.18);--font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;--mono:'Fira Code',monospace}
+    html.light{--wa-bg:#efeae2;--wa-header:#008069;--wa-incoming:#fff;--wa-outgoing:#d9fdd3;--wa-input-bg:#f0f2f5;--wa-input-field:#fff;--wa-text:#111b21;--wa-text2:#54656f;--wa-accent:#008069;--wa-accent2:#006a56;--wa-tick:#53bdeb;--wa-gold:#b8860b;--wa-purple:#7c3aed;--wa-red:#dc2626;--wa-border:rgba(0,0,0,0.12)}
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-    body{font-family:var(--font);background:#06090e;color:var(--wa-text);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;transition:background .35s ease,color .35s ease}
+    body{font-family:var(--font);background:#06090e;color:var(--wa-text);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;transition:background .35s,color .35s}
     html.light body{background:#d1d7db}
 
-    /* ===== AGENCY TOP BAR ===== */
-    .top-bar{background:#111b21;border-bottom:1px solid var(--wa-border);padding:8px 16px;display:flex;align-items:center;justify-content:space-between;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.4);transition:background .35s ease,border-color .35s ease}
+    /* TOP BAR */
+    .top-bar{background:#111b21;border-bottom:1px solid var(--wa-border);padding:8px 16px;display:flex;align-items:center;justify-content:space-between;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.4);transition:background .35s}
     html.light .top-bar{background:#f0f2f5;box-shadow:0 2px 8px rgba(0,0,0,.1)}
     .brand{display:flex;align-items:center;gap:10px}
-    .brand-logo{width:36px;height:36px;background:linear-gradient(135deg,#00a884,#005c4b);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;box-shadow:0 4px 12px rgba(0,168,132,.35)}
+    .brand-logo{width:36px;height:36px;background:linear-gradient(135deg,#6366f1,#4f46e5);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;box-shadow:0 4px 12px rgba(99,102,241,.35)}
     .brand-info{display:flex;flex-direction:column}
-    .brand-name{font-size:14px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px;transition:color .35s ease}
+    .brand-name{font-size:14px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px;transition:color .35s}
     html.light .brand-name{color:#111b21}
-    .brand-tag{font-size:9.5px;background:rgba(0,168,132,.2);color:var(--wa-accent);padding:2px 8px;border-radius:10px;font-weight:700;text-transform:uppercase}
+    .brand-tag{font-size:9.5px;background:rgba(99,102,241,.2);color:#818cf8;padding:2px 8px;border-radius:10px;font-weight:700;text-transform:uppercase}
     .brand-sub{font-size:11px;color:var(--wa-text2)}
     .bar-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .ind-sel{background:#202c33;border:1px solid var(--wa-border);color:var(--wa-text);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;outline:none;font-family:inherit;transition:background .35s ease,color .35s ease,border-color .35s ease}
-    html.light .ind-sel{background:#fff;color:#111b21}
     .tb{background:rgba(32,44,51,.9);border:1px solid var(--wa-border);color:var(--wa-text);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .2s;font-family:inherit}
     html.light .tb{background:#fff;color:#111b21}
     .tb:hover{border-color:var(--wa-accent);color:#fff}
-    .tb.hi{background:linear-gradient(135deg,var(--wa-accent),#00796b);border:none;color:#fff;box-shadow:0 4px 12px rgba(0,168,132,.3)}
+    .tb.hi{background:linear-gradient(135deg,#6366f1,#4f46e5);border:none;color:#fff;box-shadow:0 4px 12px rgba(99,102,241,.3)}
+    .theme-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;padding:4px 10px;border-radius:20px;background:rgba(32,44,51,.9);border:1px solid var(--wa-border);transition:all .35s}
+    html.light .theme-toggle{background:#fff}
+    .theme-toggle .t-track{width:38px;height:20px;background:#2a3942;border-radius:12px;position:relative;transition:background .35s}
+    html.light .theme-toggle .t-track{background:#d1d7db}
+    .theme-toggle .t-thumb{width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .35s cubic-bezier(.4,0,.2,1),background .35s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+    html.light .theme-toggle .t-thumb{transform:translateX(18px);background:#6366f1}
+    .theme-toggle .t-icon{font-size:14px}
 
-    /* ===== WORKSPACE ===== */
-    .workspace{flex:1;display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(0,168,132,.06) 0%,transparent 60%),radial-gradient(circle at 80% 80%,rgba(168,85,247,.05) 0%,transparent 50%);transition:background .35s ease}
-    html.light .workspace{background:radial-gradient(circle at 50% 30%,rgba(0,128,105,.06) 0%,transparent 60%),radial-gradient(circle at 80% 80%,rgba(124,58,237,.04) 0%,transparent 50%)}
+    /* WORKSPACE */
+    .workspace{flex:1;display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(99,102,241,.06) 0%,transparent 60%),radial-gradient(circle at 80% 80%,rgba(168,85,247,.04) 0%,transparent 50%);transition:background .35s}
 
-    /* ===== PHONE CONTAINER ===== */
-    .phone{width:100%;height:100%;max-width:440px;max-height:880px;display:flex;flex-direction:column;background:var(--wa-bg);position:relative;overflow:hidden;box-shadow:0 25px 60px -15px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);transition:background .35s ease,box-shadow .35s ease}
+    /* PHONE */
+    .phone{width:100%;height:100%;max-width:440px;max-height:880px;display:flex;flex-direction:column;background:var(--wa-bg);position:relative;overflow:hidden;box-shadow:0 25px 60px -15px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);transition:background .35s,box-shadow .35s}
     html.light .phone{box-shadow:0 10px 40px -10px rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.08)}
     @media(min-width:769px){.phone{border-radius:30px;height:94%}}
-    @media(max-width:768px){
-      .top-bar{padding:6px 10px}.brand-sub,.brand-tag{display:none}.bar-tools .tb span{display:none}
-      .phone{max-width:100%;max-height:100%;border-radius:0}
-    }
+    @media(max-width:768px){.top-bar{padding:6px 10px}.brand-sub,.brand-tag{display:none}.bar-tools .tb span{display:none}.phone{max-width:100%;max-height:100%;border-radius:0}}
 
-    /* ===== WHATSAPP HEADER ===== */
-    .wa-hdr{background:var(--wa-header);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--wa-border);z-index:5;user-select:none;transition:background .35s ease}
-    html.light .wa-hdr .hdr-t{color:#fff}
-    html.light .wa-hdr .ib{color:rgba(255,255,255,.7)}
-    html.light .wa-hdr .ib:hover{color:#fff;background:rgba(255,255,255,.15)}
-    html.light .av-on{border-color:var(--wa-header)}
+    /* WA HEADER */
+    .wa-hdr{background:var(--wa-header);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--wa-border);z-index:5;user-select:none;transition:background .35s}
+    html.light .wa-hdr .hdr-t{color:#fff}html.light .wa-hdr .ib{color:rgba(255,255,255,.7)}html.light .wa-hdr .ib:hover{color:#fff;background:rgba(255,255,255,.15)}html.light .av-on{border-color:var(--wa-header)}
     .hdr-l{display:flex;align-items:center;gap:10px}
     .av-wrap{position:relative;width:40px;height:40px}
-    .av{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#00a884,#005c4b);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;border:1.5px solid rgba(255,255,255,.15)}
+    .av{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#6366f1,#4f46e5);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#fff;border:1.5px solid rgba(255,255,255,.15);letter-spacing:.3px}
     .av-on{position:absolute;bottom:0;right:0;width:11px;height:11px;background:#00e676;border:2px solid var(--wa-header);border-radius:50%}
     .hdr-info{display:flex;flex-direction:column}
     .hdr-t{font-size:14px;font-weight:700;color:var(--wa-text);display:flex;align-items:center;gap:5px}
@@ -99,34 +60,30 @@
     .hdr-r{display:flex;align-items:center;gap:8px}
     .ib{background:none;border:none;color:var(--wa-text2);cursor:pointer;padding:6px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
     .ib:hover{background:rgba(255,255,255,.08);color:var(--wa-text)}
-    html.light .ib{color:var(--wa-text2)}
-    html.light .ib:hover{background:rgba(0,0,0,.06);color:var(--wa-text)}
+    html.light .ib{color:var(--wa-text2)}html.light .ib:hover{background:rgba(0,0,0,.06);color:var(--wa-text)}
 
-    /* ===== CHAT AREA ===== */
-    .chat{flex:1;background:var(--wa-bg);background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:20px 20px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;transition:background .35s ease}
+    /* CHAT */
+    .chat{flex:1;background:var(--wa-bg);background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:20px 20px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;transition:background .35s}
     html.light .chat{background:var(--wa-bg);background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h80v80H0z' fill='none'/%3E%3Cpath d='M20 20h2v2h-2zM58 58h2v2h-2zM40 10h2v2h-2zM10 50h2v2h-2zM60 30h2v2h-2z' fill='rgba(0,0,0,0.04)'/%3E%3C/svg%3E")}
-    .chat::-webkit-scrollbar{width:5px}
-    .chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:10px}
+    .chat::-webkit-scrollbar{width:5px}.chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:10px}
 
-    /* System Badge */
-    .sys-badge{align-self:center;background:rgba(32,44,51,.9);backdrop-filter:blur(4px);border:1px solid var(--wa-gold);color:var(--wa-gold);padding:5px 12px;border-radius:14px;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;text-align:center;margin:2px 0 6px;max-width:92%;animation:fadeD .3s ease;transition:background .35s ease}
+    /* BADGES */
+    .sys-badge{align-self:center;background:rgba(32,44,51,.9);backdrop-filter:blur(4px);border:1px solid var(--wa-gold);color:var(--wa-gold);padding:5px 12px;border-radius:14px;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;text-align:center;margin:2px 0 6px;max-width:92%;animation:fadeD .3s;transition:background .35s}
     html.light .sys-badge{background:rgba(255,255,255,.95);border-color:#b8860b;color:#8b6914}
-    .date-badge{align-self:center;background:rgba(32,44,51,.8);color:var(--wa-text2);padding:4px 12px;border-radius:8px;font-size:10.5px;font-weight:600;margin-bottom:4px;transition:background .35s ease,color .35s ease}
+    .date-badge{align-self:center;background:rgba(32,44,51,.8);color:var(--wa-text2);padding:4px 12px;border-radius:8px;font-size:10.5px;font-weight:600;margin-bottom:4px;transition:background .35s}
     html.light .date-badge{background:rgba(255,255,255,.9);color:#54656f}
 
-    /* Messages */
+    /* MESSAGES */
     .msg-row{display:flex;flex-direction:column;max-width:88%;animation:mpop .25s cubic-bezier(.1,.9,.2,1)}
-    .msg-row.bot{align-self:flex-start}
-    .msg-row.usr{align-self:flex-end}
-    .bub{padding:8px 10px;border-radius:10px;font-size:13.5px;line-height:1.45;word-wrap:break-word;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:background .35s ease,color .35s ease,box-shadow .35s ease}
+    .msg-row.bot{align-self:flex-start}.msg-row.usr{align-self:flex-end}
+    .bub{padding:8px 10px;border-radius:10px;font-size:13.5px;line-height:1.45;word-wrap:break-word;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:background .35s,color .35s,box-shadow .35s}
     .msg-row.bot .bub{background:var(--wa-incoming);color:var(--wa-text);border-top-left-radius:2px}
     .msg-row.usr .bub{background:var(--wa-outgoing);color:var(--wa-text);border-top-right-radius:2px}
-    html.light .bub{box-shadow:0 1px 3px rgba(0,0,0,.1)}
-    html.light .msg-row.usr .bub{color:#111b21}
+    html.light .bub{box-shadow:0 1px 3px rgba(0,0,0,.1)}html.light .msg-row.usr .bub{color:#111b21}
     .meta{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:3px;font-size:10px;color:var(--wa-text2);float:right;margin-left:8px}
     .tck{color:var(--wa-tick);display:inline-flex}
 
-    /* Buttons */
+    /* BUTTONS */
     .btn-grp{display:flex;flex-direction:column;gap:7px;margin-top:8px}
     .abtn{background:rgba(42,57,66,.9);border:1px solid rgba(0,168,132,.4);color:var(--wa-text);padding:9px 12px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:6px;transition:all .2s;font-family:inherit}
     html.light .abtn{background:rgba(0,128,105,.08);border-color:rgba(0,128,105,.35);color:#111b21}
@@ -135,91 +92,80 @@
     html.light .abtn .pr{background:rgba(184,134,11,.15);color:#8b6914}
     .abtn:hover .pr{background:rgba(255,255,255,.25);color:#fff}
 
-    /* Quick Reply Suggestions */
-    .qr-bar{display:flex;gap:6px;padding:6px 12px;overflow-x:auto;background:rgba(11,20,26,.95);border-top:1px solid var(--wa-border);z-index:4;-webkit-overflow-scrolling:touch;transition:background .35s ease}
+    /* QUICK REPLIES */
+    .qr-bar{display:flex;gap:6px;padding:6px 12px;overflow-x:auto;background:rgba(11,20,26,.95);border-top:1px solid var(--wa-border);z-index:4;-webkit-overflow-scrolling:touch;transition:background .35s}
     html.light .qr-bar{background:rgba(240,242,245,.98)}
     .qr-bar::-webkit-scrollbar{display:none}
     .qr-chip{white-space:nowrap;background:rgba(42,57,66,.9);border:1px solid rgba(0,168,132,.35);color:var(--wa-text);padding:6px 12px;border-radius:16px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;flex-shrink:0}
     html.light .qr-chip{background:#fff;color:#111b21;border-color:rgba(0,128,105,.3)}
     .qr-chip:hover{background:var(--wa-accent);color:#fff;border-color:var(--wa-accent)}
 
-    /* PDF Card */
-    .pdf-c{background:rgba(20,29,34,.95);border:1px solid var(--wa-border);border-radius:8px;padding:8px;margin-top:6px;display:flex;align-items:center;gap:10px;transition:background .35s ease}
+    /* CARDS */
+    .pdf-c{background:rgba(20,29,34,.95);border:1px solid var(--wa-border);border-radius:8px;padding:8px;margin-top:6px;display:flex;align-items:center;gap:10px;transition:background .35s}
     html.light .pdf-c{background:rgba(0,0,0,.04)}
     .pdf-i{width:38px;height:42px;background:#e53935;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:10px;flex-shrink:0}
-    .pdf-d{flex:1;overflow:hidden}
-    .pdf-t{font-size:12px;font-weight:700;color:var(--wa-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .pdf-s{font-size:10.5px;color:var(--wa-text2);margin-top:1px}
-    .pdf-b{background:rgba(0,168,132,.15);color:var(--wa-accent);border:1px solid var(--wa-accent);padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s}
-    .pdf-b:hover{background:var(--wa-accent);color:#fff}
-
-    /* JSON Card */
-    .json-c{background:#111b21;border-left:3px solid var(--wa-accent);border-radius:6px;padding:8px;margin-top:6px;font-family:var(--mono);font-size:11px;color:#adbac7;overflow-x:auto;box-shadow:inset 0 0 10px rgba(0,0,0,.5);transition:background .35s ease}
+    .pdf-d{flex:1;overflow:hidden}.pdf-t{font-size:12px;font-weight:700;color:var(--wa-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pdf-s{font-size:10.5px;color:var(--wa-text2);margin-top:1px}
+    .pdf-b{background:rgba(0,168,132,.15);color:var(--wa-accent);border:1px solid var(--wa-accent);padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s}.pdf-b:hover{background:var(--wa-accent);color:#fff}
+    .json-c{background:#111b21;border-left:3px solid var(--wa-accent);border-radius:6px;padding:8px;margin-top:6px;font-family:var(--mono);font-size:11px;color:#adbac7;overflow-x:auto;box-shadow:inset 0 0 10px rgba(0,0,0,.5);transition:background .35s}
     html.light .json-c{background:#f6f8fa;color:#24292f;box-shadow:inset 0 0 6px rgba(0,0,0,.08)}
     .json-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid rgba(255,255,255,.08);font-family:var(--font);font-size:10.5px;font-weight:700;color:var(--wa-gold)}
     html.light .json-h{border-bottom-color:rgba(0,0,0,.1)}
     .jk{color:#7ee787}.js{color:#a5d6ff}.jn{color:#79c0ff}.jb{color:#ff7b72}
     html.light .jk{color:#116329}html.light .js{color:#0550ae}html.light .jn{color:#0550ae}html.light .jb{color:#cf222e}
-
-    /* Slot Grid */
     .sl-grid{display:flex;flex-direction:column;gap:5px;margin-top:6px}
     .sl-btn{background:rgba(0,168,132,.1);border:1px dashed var(--wa-accent);color:var(--wa-text);padding:8px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s;display:flex;align-items:center;justify-content:space-between}
     html.light .sl-btn{background:rgba(0,128,105,.06);color:#111b21}
     .sl-btn:hover{background:var(--wa-accent);color:#fff;border-style:solid}
-
-    /* Alert Card */
-    .al-c{background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.4);border-radius:8px;padding:8px 10px;margin-top:6px;display:flex;gap:8px;align-items:flex-start;transition:background .35s ease}
+    .al-c{background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.4);border-radius:8px;padding:8px 10px;margin-top:6px;display:flex;gap:8px;align-items:flex-start;transition:background .35s}
     html.light .al-c{background:rgba(184,134,11,.08);border-color:rgba(184,134,11,.3)}
-    .al-i{color:var(--wa-gold);font-size:16px}
-    .al-b{font-size:11.5px;line-height:1.4;color:var(--wa-text)}
-    .al-t{font-weight:700;color:var(--wa-gold);margin-bottom:2px;font-size:11px}
+    .al-i{color:var(--wa-gold);font-size:16px}.al-b{font-size:11.5px;line-height:1.4;color:var(--wa-text)}.al-t{font-weight:700;color:var(--wa-gold);margin-bottom:2px;font-size:11px}
+    .confirm-card{background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.4);border-radius:10px;padding:10px 12px;margin-top:8px}
+    .confirm-card .cc-title{font-weight:700;color:#818cf8;font-size:12px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+    .confirm-card .cc-row{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+    .confirm-card .cc-row:last-child{border:none}
+    html.light .confirm-card{background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.3)}
+    html.light .confirm-card .cc-row{border-color:rgba(0,0,0,.06)}
 
-    /* Lead Score Badge */
-    .ls-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,77,77,.15);border:1px solid #ff4d4d;color:#ff6b6b;padding:2px 7px;border-radius:12px;font-size:10px;font-weight:700;margin-bottom:4px}
+    /* PRICING CARD */
+    .price-card{background:rgba(20,29,34,.9);border:1px solid var(--wa-border);border-radius:10px;padding:10px;margin-top:6px;transition:background .35s}
+    html.light .price-card{background:rgba(0,0,0,.03)}
+    .price-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12.5px}
+    html.light .price-row{border-color:rgba(0,0,0,.06)}
+    .price-row:last-child{border:none}
+    .price-row .p-label{color:var(--wa-text);font-weight:600}
+    .price-row .p-val{color:var(--wa-accent);font-weight:700}
 
-    /* Preset Chips */
-    .pc-wrap{display:flex;flex-direction:column;gap:5px;margin-top:6px}
-    .pc{background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.3);color:#e9d5ff;padding:7px 10px;border-radius:8px;font-size:11.5px;cursor:pointer;transition:all .2s}
-    html.light .pc{background:rgba(124,58,237,.08);border-color:rgba(124,58,237,.25);color:#5b21b6}
-    .pc:hover{background:var(--wa-purple);color:#fff}
-
-    /* Voice Note */
+    /* VOICE NOTE */
     .vn{display:flex;align-items:center;gap:8px;padding:3px 0;min-width:200px}
     .vn-play{width:30px;height:30px;border-radius:50%;background:none;border:none;color:var(--wa-text);cursor:pointer;display:flex;align-items:center;justify-content:center}
     .vn-wave{flex:1;height:28px;display:flex;align-items:center;gap:2px;position:relative}
-    .vn-bar{flex:1;background:var(--wa-text2);border-radius:2px;transition:height .2s,background .2s}
-    .vn-bar.act{background:var(--wa-accent)}
+    .vn-bar{flex:1;background:var(--wa-text2);border-radius:2px;transition:height .2s,background .2s}.vn-bar.act{background:var(--wa-accent)}
     .vn-progress{position:absolute;left:0;top:50%;transform:translateY(-50%);height:4px;background:var(--wa-accent);border-radius:2px;width:0;transition:width .1s linear;z-index:1}
     .vn-dur{font-size:10.5px;color:var(--wa-text2);min-width:30px;text-align:right}
 
-    /* Typing Indicator */
+    /* TYPING */
     .typ-row{align-self:flex-start}
     .typ-bub{background:var(--wa-incoming);padding:10px 16px;border-radius:12px;border-top-left-radius:2px;display:inline-flex;align-items:center;gap:4px}
     .dot{width:6px;height:6px;background:var(--wa-text2);border-radius:50%;animation:tpulse 1.4s infinite ease-in-out both}
     .dot:nth-child(1){animation-delay:0s}.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
 
-    /* Input Footer */
-    .ftr{background:var(--wa-input-bg);padding:7px 8px;display:flex;align-items:center;gap:7px;z-index:5;transition:background .35s ease}
-    .inp-wrap{flex:1;background:var(--wa-input-field);border-radius:20px;display:flex;align-items:center;padding:3px 10px;gap:6px;transition:background .35s ease;border:1px solid transparent}
+    /* FOOTER */
+    .ftr{background:var(--wa-input-bg);padding:7px 8px;display:flex;align-items:center;gap:7px;z-index:5;transition:background .35s}
+    .inp-wrap{flex:1;background:var(--wa-input-field);border-radius:20px;display:flex;align-items:center;padding:3px 10px;gap:6px;transition:background .35s;border:1px solid transparent}
     html.light .inp-wrap{border-color:rgba(0,0,0,.08)}
-    .inp{width:100%;background:transparent;border:none;outline:none;color:var(--wa-text);font-family:inherit;font-size:14px;padding:6px 0}
-    .inp::placeholder{color:var(--wa-text2)}
-    .snd{width:40px;height:40px;border-radius:50%;background:var(--wa-accent);border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .1s;flex-shrink:0}
-    .snd:hover{background:var(--wa-accent2)}
-    .snd:active{transform:scale(.94)}
-
-    /* Voice Record Button */
+    .inp{width:100%;background:transparent;border:none;outline:none;color:var(--wa-text);font-family:inherit;font-size:14px;padding:6px 0}.inp::placeholder{color:var(--wa-text2)}
+    .snd{width:40px;height:40px;border-radius:50%;background:var(--wa-accent);border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .1s;flex-shrink:0}.snd:hover{background:var(--wa-accent2)}.snd:active{transform:scale(.94)}
     .mic-btn{width:40px;height:40px;border-radius:50%;background:var(--wa-accent);border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0}
     .mic-btn.recording{background:#ef4444;animation:micPulse 1s infinite}
-    .rec-timer{font-size:12px;color:var(--wa-red);font-weight:700;min-width:40px;text-align:center;animation:fadeD .3s ease}
+    .rec-timer{font-size:12px;color:var(--wa-red);font-weight:700;min-width:40px;text-align:center;animation:fadeD .3s}
     .rec-dot{width:8px;height:8px;background:var(--wa-red);border-radius:50%;animation:micPulse 1s infinite}
 
-    /* Modals */
-    .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:14px;animation:fadeI .2s ease}
+    /* MODALS */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:14px;animation:fadeI .2s}
     html.light .modal{background:rgba(0,0,0,.45)}
-    .m-card{background:var(--wa-header);border:1px solid var(--wa-border);border-radius:20px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;box-shadow:0 25px 50px rgba(0,0,0,.7);display:flex;flex-direction:column;transition:background .35s ease}
+    .m-card{background:var(--wa-header);border:1px solid var(--wa-border);border-radius:20px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;box-shadow:0 25px 50px rgba(0,0,0,.7);display:flex;flex-direction:column;transition:background .35s}
     html.light .m-card{background:#fff;box-shadow:0 15px 40px rgba(0,0,0,.15)}
-    .m-hdr{padding:14px 18px;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--wa-border);transition:background .35s ease}
+    .m-hdr{padding:14px 18px;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--wa-border);transition:background .35s}
     html.light .m-hdr{background:rgba(0,0,0,.03)}
     .m-title{font-size:14px;font-weight:700;color:var(--wa-text)}
     .m-body{padding:18px;font-size:13px;color:var(--wa-text2);line-height:1.5}
@@ -230,7 +176,7 @@
     .roi-grid{display:flex;flex-direction:column;gap:12px}
     .roi-f{display:flex;flex-direction:column;gap:5px}
     .roi-l{font-size:11.5px;font-weight:600;color:var(--wa-text)}
-    .roi-in{background:#111b21;border:1px solid var(--wa-border);color:var(--wa-text);padding:7px 10px;border-radius:6px;font-size:13px;outline:none;font-family:inherit;transition:background .35s ease,color .35s ease}
+    .roi-in{background:#111b21;border:1px solid var(--wa-border);color:var(--wa-text);padding:7px 10px;border-radius:6px;font-size:13px;outline:none;font-family:inherit;transition:background .35s,color .35s}
     html.light .roi-in{background:#f6f8fa;color:#111b21}
     .roi-out{background:linear-gradient(135deg,rgba(0,168,132,.15),rgba(0,92,75,.25));border:1px solid var(--wa-accent);border-radius:12px;padding:12px;margin-top:6px}
     .roi-r{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-size:12.5px}
@@ -241,35 +187,19 @@
     @keyframes fadeI{from{opacity:0}to{opacity:1}}
     @keyframes fadeD{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
     @keyframes micPulse{0%,100%{opacity:1}50%{opacity:.5}}
-
-    /* ===== THEME TOGGLE SWITCH ===== */
-    .theme-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;padding:4px 10px;border-radius:20px;background:rgba(32,44,51,.9);border:1px solid var(--wa-border);transition:all .35s ease}
-    html.light .theme-toggle{background:#fff}
-    .theme-toggle .t-track{width:38px;height:20px;background:#2a3942;border-radius:12px;position:relative;transition:background .35s ease}
-    html.light .theme-toggle .t-track{background:#d1d7db}
-    .theme-toggle .t-thumb{width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .35s cubic-bezier(.4,0,.2,1),background .35s ease;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-    html.light .theme-toggle .t-thumb{transform:translateX(18px);background:#008069}
-    .theme-toggle .t-icon{font-size:14px;transition:opacity .35s ease}
   </style>
 </head>
 <body>
 
-<!-- TOP AGENCY BAR -->
 <header class="top-bar">
   <div class="brand">
-    <div class="brand-logo">ASH</div>
+    <div class="brand-logo">N</div>
     <div class="brand-info">
-      <div class="brand-name">ASH Solutions <span class="brand-tag">AI Agency Demo</span></div>
-      <div class="brand-sub">WhatsApp Lead Qualification & Booking Engine</div>
+      <div class="brand-name">Nexus Coworking <span class="brand-tag">AI Demo</span></div>
+      <div class="brand-sub">WhatsApp AI Tour Booking & Lead Qualification</div>
     </div>
   </div>
   <div class="bar-tools">
-    <select class="ind-sel" id="industrySelect" onchange="switchIndustry(this.value)">
-      <option value="realestate">🏠 Real Estate</option>
-      <option value="ecommerce">🛍️ E-Commerce / D2C</option>
-      <option value="healthcare">🩺 Healthcare</option>
-      <option value="b2b">💼 B2B Services</option>
-    </select>
     <button class="tb" onclick="openROI()">📊 <span>ROI Calculator</span></button>
     <button class="tb" onclick="openWebhook()">⚡ <span>Webhook Log</span></button>
     <button class="tb hi" onclick="openProposal()">🚀 <span>Get Proposal</span></button>
@@ -281,67 +211,52 @@
   </div>
 </header>
 
-<!-- WORKSPACE -->
 <main class="workspace">
   <div class="phone">
-
-    <!-- WHATSAPP HEADER -->
     <div class="wa-hdr">
       <div class="hdr-l">
-        <div class="av-wrap">
-          <div class="av">ASH</div>
-          <div class="av-on"></div>
-        </div>
+        <div class="av-wrap"><div class="av">AURA</div><div class="av-on"></div></div>
         <div class="hdr-info">
-          <div class="hdr-t" id="botTitle">ASH Solutions AI Assistant <span class="vb"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span></div>
-          <div class="hdr-s" id="botStatus">🟢 Online | Live Automation Simulator</div>
+          <div class="hdr-t" id="botTitle">Nexus Coworking <span class="vb"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span></div>
+          <div class="hdr-s" id="botStatus">🟢 Online | Aura AI Assistant</div>
         </div>
       </div>
       <div class="hdr-r">
         <button class="ib" onclick="resetChat()" title="Restart"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
       </div>
     </div>
-
-    <!-- CHAT AREA -->
     <div class="chat" id="chat"></div>
-
-    <!-- QUICK REPLY SUGGESTIONS BAR -->
     <div class="qr-bar" id="qrBar" style="display:none"></div>
-
-    <!-- INPUT FOOTER -->
     <div class="ftr">
       <button class="ib" onclick="simAttach()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
-      <div class="inp-wrap">
-        <input type="text" class="inp" id="userInp" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()">
-      </div>
+      <div class="inp-wrap"><input type="text" class="inp" id="userInp" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()"></div>
       <button class="snd" id="sendBtn" onclick="sendMsg()" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
       <button class="mic-btn" id="micBtn" onclick="toggleVoiceRecord()"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></button>
     </div>
-
   </div>
 </main>
 
-<!-- MODAL: ROI CALCULATOR -->
+<!-- ROI MODAL -->
 <div class="modal" id="roiModal">
   <div class="m-card">
-    <div class="m-hdr"><span class="m-title">📊 ROI & Lead Savings Calculator</span><button class="ib" onclick="closeM('roiModal')">✕</button></div>
+    <div class="m-hdr"><span class="m-title">📊 WhatsApp Automation ROI Calculator</span><button class="ib" onclick="closeM('roiModal')">✕</button></div>
     <div class="m-body">
-      <p style="margin-bottom:12px;font-size:12px;">Calculate the estimated monthly impact of automating your WhatsApp leads with ASH Solutions:</p>
+      <p style="margin-bottom:12px;font-size:12px">Calculate monthly impact of automating your WhatsApp tour bookings & lead qualification:</p>
       <div class="roi-grid">
-        <div class="roi-f"><label class="roi-l">Monthly WhatsApp Leads:</label><input type="number" class="roi-in" id="roiLeads" value="400" oninput="calcROI()"></div>
-        <div class="roi-f"><label class="roi-l">Average Deal Value (₹):</label><input type="number" class="roi-in" id="roiDeal" value="50000" oninput="calcROI()"></div>
-        <div class="roi-f"><label class="roi-l">Current Avg Response Time:</label><select class="roi-in" id="roiResp" onchange="calcROI()"><option value="4">4 Hours</option><option value="12">12 Hours</option><option value="24">24+ Hours</option></select></div>
-        <div class="roi-f"><label class="roi-l">Close Rate on Recovered Leads:</label><select class="roi-in" id="roiClose" onchange="calcROI()"><option value="0.03">3% Conservative</option><option value="0.05" selected>5% Standard</option><option value="0.08">8% High-Perf</option></select></div>
+        <div class="roi-f"><label class="roi-l">Monthly WhatsApp Inquiries:</label><input type="number" class="roi-in" id="roiLeads" value="300" oninput="calcROI()"></div>
+        <div class="roi-f"><label class="roi-l">Average Revenue per Converted Lead (₹):</label><input type="number" class="roi-in" id="roiDeal" value="96000" oninput="calcROI()"></div>
+        <div class="roi-f"><label class="roi-l">Current Avg Response Time:</label><select class="roi-in" id="roiResp" onchange="calcROI()"><option value="4">4 Hours</option><option value="12" selected>12 Hours</option><option value="24">24+ Hours</option></select></div>
+        <div class="roi-f"><label class="roi-l">Tour-to-Close Rate on Recovered Leads:</label><select class="roi-in" id="roiClose" onchange="calcROI()"><option value="0.08">8% Conservative</option><option value="0.15" selected>15% Standard</option><option value="0.22">22% High-Perf</option></select></div>
         <div class="roi-out">
-          <div style="font-weight:700;color:#fff;font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between"><span>🚀 AUTOMATION IMPACT</span><span style="color:var(--wa-accent);font-size:10.5px">ASH AI</span></div>
-          <div class="roi-r"><span>Response Time:</span><span style="color:var(--wa-accent);font-weight:700" id="roiRT">4 hrs ➔ 0.8s⚡</span></div>
-          <div class="roi-r"><span>Leads Recovered:</span><span style="font-weight:700;color:#fff" id="roiLR">+140</span></div>
-          <div class="roi-r"><span>Hours Saved/Mo:</span><span style="font-weight:700;color:#fff" id="roiHS">120</span></div>
-          <div class="roi-r"><span>Extra Deals/Mo:</span><span style="font-weight:700;color:var(--wa-accent)" id="roiED">7</span></div>
-          <div class="roi-r"><span>Extra Revenue/Mo:</span><span id="roiRV">₹3,50,000</span></div>
+          <div style="font-weight:700;color:#fff;font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between"><span>🚀 AUTOMATION IMPACT</span><span style="color:var(--wa-accent);font-size:10.5px">Aura AI</span></div>
+          <div class="roi-r"><span>Response Time:</span><span style="color:var(--wa-accent);font-weight:700" id="roiRT">12 hrs ➔ 0.8s⚡</span></div>
+          <div class="roi-r"><span>After-Hours Leads Recovered:</span><span style="font-weight:700;color:#fff" id="roiLR">+105</span></div>
+          <div class="roi-r"><span>Extra Tours Booked/Mo:</span><span style="font-weight:700;color:#fff" id="roiTours">63</span></div>
+          <div class="roi-r"><span>Extra Closed Deals/Mo:</span><span style="font-weight:700;color:var(--wa-accent)" id="roiED">9</span></div>
+          <div class="roi-r"><span>Extra Revenue/Mo:</span><span id="roiRV">₹8,64,000</span></div>
         </div>
         <div style="background:#111b21;border-radius:8px;padding:8px 10px;font-size:10.5px;color:var(--wa-text2);line-height:1.4;border:1px solid var(--wa-border)">
-          <b style="color:var(--wa-text)">💡 Formula:</b> 35% lead recovery × close rate × deal value. 0.3 hrs saved per lead.
+          <b style="color:var(--wa-text)">💡 Formula:</b> 35% lead recovery × 60% tour show-up × close rate × avg deal value. 0.3 hrs saved per lead.
         </div>
       </div>
     </div>
@@ -349,41 +264,43 @@
   </div>
 </div>
 
-<!-- MODAL: WEBHOOK -->
+<!-- WEBHOOK MODAL -->
 <div class="modal" id="webhookModal">
   <div class="m-card">
     <div class="m-hdr"><span class="m-title">⚡ Live Webhook Inspector</span><button class="ib" onclick="closeM('webhookModal')">✕</button></div>
     <div class="m-body">
-      <div class="json-c" id="whLog">
-        <div class="json-h"><span>POST /v1/whatsapp/lead-ingest</span><span style="color:#00e676">200 OK (0.8s)</span></div>
-        {<br>&nbsp;&nbsp;<span class="jk">"event"</span>: <span class="js">"LEAD_QUALIFIED"</span>,<br>&nbsp;&nbsp;<span class="jk">"agency"</span>: <span class="js">"ASH_SOLUTIONS"</span>,<br>&nbsp;&nbsp;<span class="jk">"timestamp"</span>: <span class="js">"<span id="whTs"></span>"</span>,<br>&nbsp;&nbsp;<span class="jk">"phone"</span>: <span class="js">"+91 98765 43210"</span>,<br>&nbsp;&nbsp;<span class="jk">"intent"</span>: <span class="js">"High Buying Intent 🔥"</span>,<br>&nbsp;&nbsp;<span class="jk">"sheets_status"</span>: <span class="js">"ROW_APPENDED"</span><br>}
+      <p style="margin-bottom:8px;font-size:12px">Real-time JSON payload dispatched to CRM / Make.com / n8n on each qualified lead:</p>
+      <div class="json-c">
+        <div class="json-h"><span>POST /v1/nexus/lead-qualified</span><span style="color:#00e676">200 OK (0.6s)</span></div>
+        {<br>&nbsp;&nbsp;<span class="jk">"event"</span>: <span class="js">"TOUR_BOOKED"</span>,<br>&nbsp;&nbsp;<span class="jk">"center"</span>: <span class="js">"Nexus Vadodara CBD"</span>,<br>&nbsp;&nbsp;<span class="jk">"timestamp"</span>: <span class="js">"<span id="whTs"></span>"</span>,<br>&nbsp;&nbsp;<span class="jk">"lead_phone"</span>: <span class="js">"+91 98765 43210"</span>,<br>&nbsp;&nbsp;<span class="jk">"space_type"</span>: <span class="js">"Private Cabin"</span>,<br>&nbsp;&nbsp;<span class="jk">"team_size"</span>: <span class="jn">8</span>,<br>&nbsp;&nbsp;<span class="jk">"tour_slot"</span>: <span class="js">"Tomorrow 11:30 AM"</span>,<br>&nbsp;&nbsp;<span class="jk">"manager_notified"</span>: <span class="jb">true</span>,<br>&nbsp;&nbsp;<span class="jk">"sheets_row"</span>: <span class="jn">#347</span><br>}
       </div>
     </div>
     <div class="m-ftr"><button class="cl-btn" onclick="closeM('webhookModal')">Close</button></div>
   </div>
 </div>
 
-<!-- MODAL: PROPOSAL -->
+<!-- PROPOSAL MODAL -->
 <div class="modal" id="proposalModal">
   <div class="m-card">
     <div class="m-hdr"><span class="m-title">🚀 Custom Automation Proposal</span><button class="ib" onclick="closeM('proposalModal')">✕</button></div>
     <div class="m-body">
-      <p style="margin-bottom:10px;font-size:12px;">Select required features for a custom ASH Solutions package:</p>
+      <p style="margin-bottom:10px;font-size:12px">Select automation modules for Nexus Coworking's custom package:</p>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--wa-text);cursor:pointer"><input type="checkbox" checked> ⚡ Tier 1: Auto-Reply & Sheets (₹12k/mo)</label>
-        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--wa-text);cursor:pointer"><input type="checkbox" checked> 📅 Tier 2: Calendar & Booking (₹22k/mo)</label>
-        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--wa-text);cursor:pointer"><input type="checkbox" checked> 🧠 Tier 3: Voice/Text AI NLP (₹45k+/mo)</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--wa-text);cursor:pointer"><input type="checkbox" checked> ⚡ Instant Auto-Reply & Lead Qualification (₹12k/mo)</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--wa-text);cursor:pointer"><input type="checkbox" checked> 📅 Smart Tour Booking Engine & Reminders (₹18k/mo)</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--wa-text);cursor:pointer"><input type="checkbox" checked> 🧠 Voice Note / Hinglish NLP Parsing (₹25k+/mo)</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--wa-text);cursor:pointer"><input type="checkbox" checked> 📊 CRM Sync: Google Sheets + Make.com (₹5k/mo)</label>
       </div>
       <div style="background:#111b21;border-radius:10px;padding:12px;margin-top:14px;border:1px solid var(--wa-border)">
-        <div style="display:flex;justify-content:space-between;font-weight:700;color:#fff;font-size:13px"><span>Recommended:</span><span style="color:var(--wa-accent)">Enterprise Bundle</span></div>
-        <p style="font-size:11px;color:var(--wa-text2);margin-top:4px">Includes WhatsApp Cloud API, Custom Prompt Training, Multi-Agent CRM Dashboard & 24/7 SLA Support.</p>
+        <div style="display:flex;justify-content:space-between;font-weight:700;color:#fff;font-size:13px"><span>Recommended:</span><span style="color:#818cf8">Nexus AI Bundle</span></div>
+        <p style="font-size:11px;color:var(--wa-text2);margin-top:4px">Includes WhatsApp Cloud API setup, Aura AI training on Nexus knowledge base, CRM webhook integration, and 30-day free optimization.</p>
       </div>
     </div>
-    <div class="m-ftr"><button class="cl-btn" onclick="closeM('proposalModal');openGM('📅 Strategy Call','An ASH Solutions Senior AI Architect will reach out via WhatsApp & Email within 15 minutes.')">Book Strategy Call</button></div>
+    <div class="m-ftr"><button class="cl-btn" style="background:#6366f1" onclick="closeM('proposalModal');openGM('📅 Strategy Call','A Senior AI Architect will reach out via WhatsApp & Email within 15 minutes to finalize your Nexus automation package.')">Book Strategy Call</button></div>
   </div>
 </div>
 
-<!-- MODAL: GENERAL -->
+<!-- GENERAL MODAL -->
 <div class="modal" id="genModal">
   <div class="m-card">
     <div class="m-hdr"><span class="m-title" id="gmT">Info</span><button class="ib" onclick="closeM('genModal')">✕</button></div>
@@ -394,103 +311,27 @@
 
 <script>
 // ============================================================
-// INDUSTRY PROFILES
+// LEAD STATE MACHINE
 // ============================================================
-const IND = {
-  realestate: {
-    badge: "⚡ INTERACTIVE DEMO: REAL ESTATE AI ENGINE",
-    botTitle: "ASH Real Estate AI",
-    welcome: "Welcome to <b>ASH Solutions Real Estate AI</b>! 🏠<br>I help property businesses convert WhatsApp inquiries into booked site visits in seconds.",
-    t1: "🔹 Tier 1: Instant Property Brochure & Sheets", t2: "🔹 Tier 2: Site Visit Booking & Reminders", t3: "🔹 Tier 3: Hinglish Property NLP Extraction",
-    brochure: "Prime_Luxury_Residences_Brochure.pdf",
-    preset: "Mera budget 1.5 Cr hai Andheri West me 2BHK ready to move flat chahiye",
-    fields: { budget: "₹1.5 Crore", location: "Andheri West, Mumbai", config: "2 BHK (Ready to Move)", intent: "High Buying Intent 🔥", agent: "Rahul S. (Senior Property Lead)" },
-    faq: {
-      greeting: "Hi there! 👋 Welcome to <b>ASH Real Estate AI</b>. I help automate property lead qualification, site visit bookings, and client follow-ups — all on WhatsApp.<br><br>How can I help you today? You can ask me anything about our automation plans, or test a tier below!",
-      pricing: "Our pricing plans for Real Estate businesses:<br><br>🔹 <b>Tier 1 (₹12,000/mo)</b>: Instant auto-reply to property inquiries + brochure delivery + Google Sheets CRM sync.<br><br>🔹 <b>Tier 2 (₹22,000/mo)</b>: Smart site visit calendar booking + automated WhatsApp reminders + location pin sharing.<br><br>🔹 <b>Tier 3 (₹45,000+/mo)</b>: AI-powered Hinglish voice note & text parsing to extract budget, locality, BHK config + auto-assign agents.<br><br>All plans include setup + 30-day free optimization!",
-      timeline: "Typical deployment timelines:<br><br>⚡ <b>Tier 1</b>: Live in 2–3 business days<br>📅 <b>Tier 2</b>: Live in 5–7 business days<br>🧠 <b>Tier 3</b>: Live in 10–14 business days (includes AI model training)<br><br>We start with a 30-minute discovery call to map your exact lead flow.",
-      howItWorks: "Here's how our Real Estate automation works:<br><br>1️⃣ A lead messages your WhatsApp number (from ad, website, or referral).<br>2️⃣ Our AI bot responds instantly with a greeting + property brochure PDF.<br>3️⃣ The lead's data (name, phone, requirement) is auto-logged to Google Sheets / CRM.<br>4️⃣ If they're interested, the bot offers available site visit time slots.<br>5️⃣ Once booked, a calendar invite + location pin is sent automatically.<br>6️⃣ 1 hour before the visit, an automated WhatsApp reminder is triggered.<br><br>All this happens in <b>under 0.8 seconds</b>, 24/7, even at 2 AM! 🚀",
-      results: "📊 <b>Real Results from Our Clients:</b><br><br>🏢 <b>Lodha Group (Mumbai)</b>: 43% increase in site visit attendance after deploying Tier 2 booking reminders.<br><br>🏠 <b>Prestige Estates (Bangalore)</b>: 2.8x faster lead response time, resulting in 31% more qualified leads per month.<br><br>🏗️ <b>Godrej Properties</b>: Saved 160+ man-hours per month by automating initial lead qualification with Tier 3 NLP.",
-      objection: "I completely understand the budget concern! Let me share some perspective:<br><br>💡 <b>Without automation:</b> Your sales team spends ~18 minutes per lead on manual replies, scheduling & CRM entry. That's 120+ hours/month wasted.<br><br>💰 <b>With ASH (₹12k–45k/mo):</b> You recover 35% of lost after-hours leads. Even converting just 3–5% of those means <b>₹2–5 Lakhs in extra monthly revenue</b>.<br><br>The ROI typically pays for itself within the first 2 weeks! Want me to show you a live calculation?",
-      custom: "I'd love to understand your specific needs better! Could you tell me:<br><br>1️⃣ How many WhatsApp leads do you get per month?<br>2️⃣ Do you currently have a CRM system?<br>3️⃣ What's your average property deal value?<br><br>Based on your answers, I can recommend the perfect tier and even calculate your estimated ROI!",
-    }
-  },
-  ecommerce: {
-    badge: "⚡ INTERACTIVE DEMO: E-COMMERCE WHATSAPP SHOP",
-    botTitle: "ASH D2C Sales AI",
-    welcome: "Welcome to <b>ASH Solutions D2C AI</b>! 🛍️<br>Automate abandoned cart recovery, order tracking, and product recommendations on WhatsApp.",
-    t1: "🔹 Tier 1: Order Status & Sheets Sync", t2: "🔹 Tier 2: VIP Discount & Call Booking", t3: "🔹 Tier 3: Voice Note Order & AI Extraction",
-    brochure: "D2C_Product_Catalog_2026.pdf",
-    preset: "Mujhe 2 pairs running shoes chahiye size 9, black, budget 5k",
-    fields: { budget: "₹5,000", location: "Delhi NCR (Express)", config: "Running Shoes (Size 9, Black)", intent: "Checkout Intent ⚡", agent: "Priya M. (Customer Success)" },
-    faq: {
-      greeting: "Hi there! 👋 Welcome to <b>ASH D2C Sales AI</b>. I help e-commerce & D2C brands automate customer support, abandoned cart recovery, and order tracking on WhatsApp.<br><br>Ask me about plans, features, or test a demo tier below!",
-      pricing: "E-Commerce / D2C pricing:<br><br>🔹 <b>Tier 1 (₹12k/mo)</b>: Auto order status + FAQ bot + Sheets sync.<br>🔹 <b>Tier 2 (₹22k/mo)</b>: Abandoned cart recovery + VIP discount engine + callback booking.<br>🔹 <b>Tier 3 (₹45k+/mo)</b>: Hinglish voice/text AI for placing orders & extracting preferences.",
-      timeline: "⚡ <b>Tier 1</b>: 2–3 days | 📅 <b>Tier 2</b>: 5–7 days | 🧠 <b>Tier 3</b>: 10–14 days<br><br>We integrate with Shopify, WooCommerce, and custom platforms.",
-      howItWorks: "1️⃣ Customer messages your WhatsApp (from ad, website, or Instagram).<br>2️⃣ AI bot sends instant product catalog / answers FAQs.<br>3️⃣ For abandoned carts, sends personalized discount nudge after 1 hour.<br>4️⃣ All conversations auto-logged to Sheets / CRM.<br>5️⃣ Voice notes processed to extract product + size + color + budget.",
-      results: "📊 <b>D2C Client Results:</b><br><br>👟 <b>Bewakoof</b>: 28% cart recovery rate via WhatsApp nudges.<br>👗 <b>Nykaa Fashion</b>: 2x faster support resolution + 41% higher CSAT.<br>📦 <b>Mamaearth</b>: 95% reduction in 'Where is my order?' queries.",
-      objection: "For D2C brands, every abandoned cart is lost revenue. Our clients typically recover 20–30% of abandoned carts with Tier 2 automation.<br><br>At an average order value of ₹2,000 with 500 monthly abandoned carts, that's <b>₹2–3 Lakhs recovered per month</b> — far exceeding the ₹22k investment!",
-      custom: "Tell me more about your store!<br><br>1️⃣ What platform are you on? (Shopify/WooCommerce/Custom)<br>2️⃣ Monthly order volume?<br>3️⃣ Top customer complaint or bottleneck?",
-    }
-  },
-  healthcare: {
-    badge: "⚡ INTERACTIVE DEMO: HEALTHCARE & OPD BOOKING",
-    botTitle: "ASH Care Concierge",
-    welcome: "Welcome to <b>ASH Care AI Assistant</b>! 🩺<br>Streamline patient appointments, OPD consultation slots, and automated report delivery.",
-    t1: "🔹 Tier 1: Clinic Guide & PDF Sync", t2: "🔹 Tier 2: Doctor OPD Slot Booking", t3: "🔹 Tier 3: Patient Symptom NLP Extraction",
-    brochure: "Clinic_Services_OPD_Schedule.pdf",
-    preset: "Mujhe Cardiology OPD consultation chahiye tomorrow afternoon for my father",
-    fields: { budget: "OPD Consultation (₹1,200)", location: "BKC Healthcare Hub, Mumbai", config: "Cardiology OPD (Dr. Mehta)", intent: "Urgent Medical Booking 🚨", agent: "Dr. Ananya (Care Coordinator)" },
-    faq: {
-      greeting: "Hi there! 👋 Welcome to <b>ASH Care AI</b>. I help hospitals & clinics automate patient appointment booking, OPD scheduling, and lab report delivery on WhatsApp.<br><br>How can I assist you?",
-      pricing: "Healthcare automation pricing:<br><br>🔹 <b>Tier 1 (₹12k/mo)</b>: Auto clinic timings + PDF guide + patient data sync.<br>🔹 <b>Tier 2 (₹22k/mo)</b>: Smart OPD slot booking + doctor calendar + reminders.<br>🔹 <b>Tier 3 (₹45k+/mo)</b>: Hinglish symptom AI + auto-triage + priority routing.",
-      timeline: "⚡ <b>Tier 1</b>: 2–3 days | 📅 <b>Tier 2</b>: 5–7 days | 🧠 <b>Tier 3</b>: 10–14 days<br><br>HIPAA-compliant setup with encrypted patient data handling.",
-      howItWorks: "1️⃣ Patient messages on WhatsApp asking about services.<br>2️⃣ Bot shares clinic timings, doctor availability & service guide.<br>3️⃣ Patient selects OPD slot, gets instant confirmation + location pin.<br>4️⃣ 1-hour reminder auto-sent before appointment.<br>5️⃣ Post-visit: Lab reports delivered via secure WhatsApp document share.",
-      results: "📊 <b>Healthcare Results:</b><br><br>🏥 <b>Apollo Clinics</b>: 56% reduction in missed appointments with WhatsApp reminders.<br>🩺 <b>Fortis</b>: 3x faster patient intake via AI symptom pre-screening.<br>💊 <b>Max Healthcare</b>: 80% of routine queries handled by bot, freeing reception staff.",
-      objection: "Healthcare no-shows cost clinics ₹5,000–15,000 per missed slot. With our automated reminders, clients see a 40–60% reduction in no-shows.<br><br>For a clinic with 200 monthly appointments, that's <b>₹1–3 Lakhs saved monthly</b> — easily covering the subscription!",
-      custom: "I'd love to help! Please share:<br><br>1️⃣ Type of practice? (Hospital/Clinic/Lab/Specialty)<br>2️⃣ Approx daily patient volume?<br>3️⃣ Current booking method? (Phone/Walk-in/Website)",
-    }
-  },
-  b2b: {
-    badge: "⚡ INTERACTIVE DEMO: B2B LEAD QUALIFICATION",
-    botTitle: "ASH B2B AI Architect",
-    welcome: "Welcome to <b>ASH Solutions B2B AI</b>! 💼<br>Qualify high-ticket leads and book strategy calls with sales directors automatically.",
-    t1: "🔹 Tier 1: Agency Audit PDF & Sheets", t2: "🔹 Tier 2: Discovery Call Booking", t3: "🔹 Tier 3: Voice Note Tech Stack NLP",
-    brochure: "ASH_B2B_Case_Studies.pdf",
-    preset: "We need custom AI chatbot for our 50-person agency, budget 80k/mo",
-    fields: { budget: "₹80,000/mo", location: "Pan-India / Remote B2B", config: "Custom Generative AI Chatbot", intent: "Enterprise Lead 🎯", agent: "Vikram M. (Solutions Director)" },
-    faq: {
-      greeting: "Hi there! 👋 Welcome to <b>ASH B2B AI</b>. I help agencies and service businesses automate lead qualification, proposal delivery, and strategy call bookings on WhatsApp.<br><br>What would you like to know?",
-      pricing: "B2B / Agency pricing:<br><br>🔹 <b>Tier 1 (₹12k/mo)</b>: Auto proposal PDF + lead data sync to Sheets/CRM.<br>🔹 <b>Tier 2 (₹22k/mo)</b>: Automated discovery call booking + smart follow-ups.<br>🔹 <b>Tier 3 (₹45k+/mo)</b>: Voice note AI parsing of complex B2B requirements.",
-      timeline: "⚡ <b>Tier 1</b>: 2–3 days | 📅 <b>Tier 2</b>: 5–7 days | 🧠 <b>Tier 3</b>: 10–14 days<br><br>Enterprise custom integrations (Salesforce, HubSpot, Zoho) available.",
-      howItWorks: "1️⃣ Prospect reaches out on WhatsApp (from LinkedIn, website, or referral).<br>2️⃣ AI bot qualifies the lead: budget, timeline, requirements.<br>3️⃣ Sends relevant case study / audit PDF automatically.<br>4️⃣ If qualified, offers discovery call booking slots with your team.<br>5️⃣ Post-booking: Sends calendar invite + meeting link.<br>6️⃣ Automated follow-up sequence if prospect goes cold.",
-      results: "📊 <b>B2B Results:</b><br><br>💼 <b>WPP Group</b>: 52% faster sales cycle with automated lead qualification.<br>🏢 <b>Infosys BPM</b>: 3.5x increase in qualified demo bookings per month.<br>📈 <b>Dentsu</b>: Saved 200+ hours/month by automating initial prospect conversations.",
-      objection: "For B2B, the cost of a missed or slow-responded lead is massive. If your average deal is ₹5L+ and you're losing even 2–3 deals per month to slow follow-up...<br><br>Our automation pays for itself with <b>just 1 extra converted deal per quarter</b>. Most clients see 5–10x ROI within the first 60 days.",
-      custom: "Great! To create the perfect plan:<br><br>1️⃣ What services does your agency offer?<br>2️⃣ Average deal size?<br>3️⃣ Current monthly lead volume on WhatsApp?",
-    }
-  }
-};
+let lead = { state:'new', spaceType:null, teamSize:null, tourSlot:null };
 
 // ============================================================
-// STATE
+// GLOBAL STATE
 // ============================================================
-let curInd = 'realestate', curTier = null, sndOn = true, isTyp = false, isRec = false, recTimer = null, recSec = 0, vnPlaying = {};
+let sndOn=true, isTyp=false, isRec=false, recTimer=null, recSec=0, vnPlaying={};
 
 // ============================================================
-// AUDIO ENGINE (Web Audio API — zero external files)
+// AUDIO
 // ============================================================
-const AC = new (window.AudioContext || window.webkitAudioContext)();
-function sfx(t){
-  if(!sndOn)return;
-  try{
-    if(AC.state==='suspended')AC.resume();
-    const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);
-    if(t==='sent'){o.type='sine';o.frequency.setValueAtTime(600,AC.currentTime);o.frequency.exponentialRampToValueAtTime(1200,AC.currentTime+.08);g.gain.setValueAtTime(.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.08);o.start();o.stop(AC.currentTime+.08)}
-    else if(t==='recv'){o.type='sine';o.frequency.setValueAtTime(800,AC.currentTime);o.frequency.setValueAtTime(1050,AC.currentTime+.06);g.gain.setValueAtTime(.2,AC.currentTime);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.15);o.start();o.stop(AC.currentTime+.15)}
-    else{o.type='triangle';o.frequency.setValueAtTime(400,AC.currentTime);g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.04);o.start();o.stop(AC.currentTime+.04)}
-  }catch(e){}
-}
+const AC=new(window.AudioContext||window.webkitAudioContext)();
+function sfx(t){if(!sndOn)return;try{if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);if(t==='sent'){o.type='sine';o.frequency.setValueAtTime(600,AC.currentTime);o.frequency.exponentialRampToValueAtTime(1200,AC.currentTime+.08);g.gain.setValueAtTime(.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.08);o.start();o.stop(AC.currentTime+.08)}else if(t==='recv'){o.type='sine';o.frequency.setValueAtTime(800,AC.currentTime);o.frequency.setValueAtTime(1050,AC.currentTime+.06);g.gain.setValueAtTime(.2,AC.currentTime);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.15);o.start();o.stop(AC.currentTime+.15)}else{o.type='triangle';o.frequency.setValueAtTime(400,AC.currentTime);g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.04);o.start();o.stop(AC.currentTime+.04)}}catch(e){}}
 function toggleSound(){sndOn=!sndOn;document.getElementById('sndBtn').innerText=sndOn?'🔊':'🔇'}
+
+// ============================================================
+// THEME
+// ============================================================
+function toggleTheme(){sfx('click');const h=document.documentElement;const l=h.classList.toggle('light');document.getElementById('themeIcon').innerText=l?'☀️':'🌙';try{localStorage.setItem('nx-theme',l?'light':'dark')}catch(e){}}
+function restoreTheme(){try{if(localStorage.getItem('nx-theme')==='light'){document.documentElement.classList.add('light');document.getElementById('themeIcon').innerText='☀️'}}catch(e){}}
 
 // ============================================================
 // HELPERS
@@ -499,34 +340,13 @@ function ts(){const d=new Date();let h=d.getHours(),m=d.getMinutes();const a=h>=
 function esc(s){const m={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'};return s.replace(/[&<>"']/g,c=>m[c])}
 function scroll(){const c=document.getElementById('chat');setTimeout(()=>{c.scrollTop=c.scrollHeight},60)}
 
-// ============================================================
-// THEME TOGGLE (Dark ↔ Light)
-// ============================================================
-function toggleTheme(){
-  sfx('click');
-  const html=document.documentElement;
-  const isLight=html.classList.toggle('light');
-  document.getElementById('themeIcon').innerText=isLight?'☀️':'🌙';
-  try{localStorage.setItem('ash-theme',isLight?'light':'dark')}catch(e){}
-}
-function restoreTheme(){
-  try{
-    const saved=localStorage.getItem('ash-theme');
-    if(saved==='light'){
-      document.documentElement.classList.add('light');
-      document.getElementById('themeIcon').innerText='☀️';
-    }
-  }catch(e){}
-}
-
-// Input toggle: show send when text present, mic when empty
 document.addEventListener('DOMContentLoaded',()=>{
   restoreTheme();
   const inp=document.getElementById('userInp');
   inp.addEventListener('input',()=>{
-    const hasText=inp.value.trim().length>0;
-    document.getElementById('sendBtn').style.display=hasText?'flex':'none';
-    document.getElementById('micBtn').style.display=hasText?'none':'flex';
+    const h=inp.value.trim().length>0;
+    document.getElementById('sendBtn').style.display=h?'flex':'none';
+    document.getElementById('micBtn').style.display=h?'none':'flex';
   });
   initChat();
 });
@@ -535,393 +355,422 @@ document.addEventListener('DOMContentLoaded',()=>{
 // CHAT CORE
 // ============================================================
 function addUsr(txt){
-  sfx('sent');
-  const c=document.getElementById('chat');
-  const d=document.createElement('div');d.className='msg-row usr';
+  sfx('sent');const c=document.getElementById('chat');const d=document.createElement('div');d.className='msg-row usr';
   d.innerHTML=`<div class="bub">${esc(txt)}<div class="meta"><span>${ts()}</span><span class="tck"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M.41 13.41L6 19l1.41-1.41L1.83 12zm4.24-4.24L10.24 14.8l1.42-1.42L6.07 7.75zM18.41 5.59L17 7l5 5 1.41-1.41zM11.41 12.59L10 14l5 5 1.41-1.41z"/></svg></span></div></div>`;
   c.appendChild(d);scroll();
 }
 function showTyp(){
   if(isTyp)return;isTyp=true;
-  const s=document.getElementById('botStatus');s.innerText='typing...';s.style.color='var(--wa-text2)';
-  const c=document.getElementById('chat');
-  const d=document.createElement('div');d.className='typ-row';d.id='typInd';
+  document.getElementById('botStatus').innerText='typing...';document.getElementById('botStatus').style.color='var(--wa-text2)';
+  const c=document.getElementById('chat');const d=document.createElement('div');d.className='typ-row';d.id='typInd';
   d.innerHTML='<div class="typ-bub"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
   c.appendChild(d);scroll();
 }
 function hideTyp(){
   const e=document.getElementById('typInd');if(e)e.remove();isTyp=false;
-  const s=document.getElementById('botStatus');s.innerHTML='🟢 Online | Live Automation Simulator';s.style.color='#00e676';
+  document.getElementById('botStatus').innerHTML='🟢 Online | Aura AI Assistant';document.getElementById('botStatus').style.color='#00e676';
 }
-function addBot(html,delay=900,cb=null){
+function addBot(html,delay=800,cb=null){
   showTyp();
-  setTimeout(()=>{
-    hideTyp();sfx('recv');
-    const c=document.getElementById('chat');
-    const d=document.createElement('div');d.className='msg-row bot';
-    d.innerHTML=`<div class="bub">${html}<div class="meta"><span>${ts()}</span></div></div>`;
-    c.appendChild(d);scroll();
-    if(cb)cb();
-  },delay);
+  setTimeout(()=>{hideTyp();sfx('recv');const c=document.getElementById('chat');const d=document.createElement('div');d.className='msg-row bot';d.innerHTML=`<div class="bub">${html}<div class="meta"><span>${ts()}</span></div></div>`;c.appendChild(d);scroll();if(cb)cb()},delay);
 }
-
-// Quick reply bar
 function showQR(chips){
-  const bar=document.getElementById('qrBar');
-  bar.innerHTML='';bar.style.display='flex';
-  chips.forEach(ch=>{
-    const btn=document.createElement('button');btn.className='qr-chip';btn.innerText=ch.label;
-    btn.onclick=()=>{bar.style.display='none';sfx('click');ch.action()};
-    bar.appendChild(btn);
-  });
+  const bar=document.getElementById('qrBar');bar.innerHTML='';bar.style.display='flex';
+  chips.forEach(ch=>{const b=document.createElement('button');b.className='qr-chip';b.innerText=ch.label;b.onclick=()=>{bar.style.display='none';sfx('click');ch.action()};bar.appendChild(b)});
 }
 function hideQR(){document.getElementById('qrBar').style.display='none'}
 
 // ============================================================
-// CONVERSATIONAL AI ENGINE
+// TEAM SIZE EXTRACTOR
 // ============================================================
-const INTENTS = [
-  { keys: ['hi','hello','hey','hii','hiii','hlo','howdy','namaste','namaskar'], id: 'greeting' },
-  { keys: ['price','pricing','cost','kitna','charge','rate','plan','package','offer','kharcha','paisa'], id: 'pricing' },
-  { keys: ['time','timeline','kitne din','deploy','setup','install','implement','jaldi','kab tak','launch','duration','delivery'], id: 'timeline' },
-  { keys: ['how it works','kaise','process','flow','kaam','explain','batao','samjhao','integration','connect','mechanism'], id: 'howItWorks' },
-  { keys: ['result','case study','proof','example','client','success','track record','portfolio','roi','return'], id: 'results' },
-  { keys: ['expensive','costly','budget issue','mahenga','afford','too much','zyada','discount','negotiate','cheap','free trial'], id: 'objection' },
-  { keys: ['book','call','meeting','demo','schedule','slot','available','consult','talk','contact','connect','baat'], id: 'booking' },
-  { keys: ['need','want','chahiye','require','looking','find','search','dhundh','custom','specific'], id: 'custom' },
-  { keys: ['thank','thanks','shukriya','dhanyavaad','bye','ok','great','perfect','awesome','nice','cool','acha'], id: 'farewell' },
-  { keys: ['tier 1','tier1','basic','brochure','sheets','auto-reply','auto reply'], id: 'tier1' },
-  { keys: ['tier 2','tier2','booking','appointment','calendar','visit','slot','reminder'], id: 'tier2' },
-  { keys: ['tier 3','tier3','nlp','ai','voice','hinglish','extract','parse','speech'], id: 'tier3' },
-];
-
-function detectIntent(text){
-  const low = text.toLowerCase();
-  for(const intent of INTENTS){
-    for(const k of intent.keys){
-      if(low.includes(k)) return intent.id;
-    }
-  }
+function extractSize(txt){
+  const low=txt.toLowerCase();
+  if(/\bjust me\b|\bonly me\b|\balone\b|\bsolo\b|\bakela\b|\b1 person\b/.test(low))return 1;
+  const m=low.match(/(\d+)\s*(?:people|person|log|logo|members|team|seats?|desks?|pax|jan[ae]?)/i);
+  if(m)return parseInt(m[1]);
+  const m2=low.match(/team\s*(?:of|size|ka|ki|ke)?\s*(\d+)/i);
+  if(m2)return parseInt(m2[1]);
+  const m3=low.match(/(\d+)\s*(?:log|logo)\b/i);
+  if(m3)return parseInt(m3[1]);
+  // bare number if short message
+  if(low.trim().match(/^\d+$/))return parseInt(low.trim());
   return null;
 }
 
-function handleConversation(text){
-  const intent = detectIntent(text);
-  const data = IND[curInd];
+// ============================================================
+// SPACE TYPE RECOMMENDER
+// ============================================================
+function recommendSpace(size){
+  if(!size||size<=1)return{type:'Hot Desk / Flexi',price:'₹5,999'};
+  if(size<=3)return{type:'Dedicated Desk',price:'₹7,999'};
+  if(size<=20)return{type:'Private Team Cabin',price:'₹8,999'};
+  return{type:'Custom Managed Office',price:'Custom'};
+}
 
-  if(intent === 'greeting'){
-    addBot(data.faq.greeting, 800, ()=>{
+// ============================================================
+// INTENT DETECTION
+// ============================================================
+const INTENTS=[
+  {keys:['hi','hello','hey','hii','hiii','hlo','namaste','namaskar','good morning','good afternoon','good evening'],id:'greet'},
+  {keys:['hot desk','flexi','flexible','hotdesk','flex seat','cowork seat'],id:'hotdesk'},
+  {keys:['dedicated desk','fixed desk','permanent desk','reserved desk'],id:'dedicated'},
+  {keys:['cabin','private','team room','office room','private office','team cabin','cabins'],id:'cabin'},
+  {keys:['day pass','daily','1 day','one day','ek din','single day','trial'],id:'daypass'},
+  {keys:['price','pricing','cost','rate','kitna','charges','plan','package','kharcha','paisa','budget'],id:'pricing'},
+  {keys:['amenity','amenities','wifi','internet','coffee','tea','meeting room','facility','facilities','kya milta','printing','printer'],id:'amenities'},
+  {keys:['location','address','kahan','where','jagah','center','centre','branch','city','vadodara','baroda','gujarat'],id:'location'},
+  {keys:['timing','time','open','close','hours','24/7','biometric','access','kab','kitne baje'],id:'timings'},
+  {keys:['visit','tour','dekh','see','dekhna','walk','walkthrough','show','dikha'],id:'tour'},
+  {keys:['book','slot','schedule','confirm','lock','kal','tomorrow','monday','tuesday','wednesday','thursday','friday','saturday'],id:'book_tour'},
+  {keys:['expensive','costly','zyada','mahenga','afford','cheap','discount','offer','negotiate','kam'],id:'objection'},
+  {keys:['thanks','thank','shukriya','dhanyavaad','bye','ok','great','perfect','awesome','acha','theek'],id:'farewell'},
+  {keys:['compare','traditional','rent','normal office','regular office','office space'],id:'compare'},
+  {keys:['parking','park','car','bike','vehicle'],id:'parking'},
+  {keys:['custom','enterprise','bulk','large','bada','managed office','50','100','30','40'],id:'enterprise'},
+];
+
+function detectIntent(txt){
+  const low=txt.toLowerCase();
+  for(const i of INTENTS){for(const k of i.keys){if(low.includes(k))return i.id}}
+  return null;
+}
+
+// ============================================================
+// CONVERSATION ENGINE — "AURA"
+// ============================================================
+function handleMsg(txt){
+  const intent=detectIntent(txt);
+  const size=extractSize(txt);
+  if(size&&size>0)lead.teamSize=size;
+
+  // ---- GREETING ----
+  if(intent==='greet'){
+    addBot(`Hey there! 👋 Welcome to <b>Nexus Coworking</b>. I'm Aura, your booking assistant.<br><br>Looking for a workspace in Vadodara? I can help with pricing and book you a center tour right away!`,700,()=>{
       showQR([
-        {label:'💰 Pricing', action:()=>{addUsr('What are your pricing plans?');handleConversation('pricing')}},
-        {label:'⚙️ How it works', action:()=>{addUsr('How does it work?');handleConversation('how it works')}},
-        {label:'📊 Results', action:()=>{addUsr('Show me client results');handleConversation('results')}},
-        {label:'🔹 Test Demo', action:()=>{addUsr('Show me the demo tiers');showTierMenu()}}
+        {label:'🪑 Hot Desk',action:()=>{addUsr('Hot Desk pricing?');handleMsg('hot desk')}},
+        {label:'💺 Dedicated Desk',action:()=>{addUsr('Dedicated Desk?');handleMsg('dedicated desk')}},
+        {label:'🏢 Private Cabin',action:()=>{addUsr('Private Cabin?');handleMsg('cabin')}},
+        {label:'📋 All Plans',action:()=>{addUsr('Show me all pricing');handleMsg('pricing')}},
+        {label:'📅 Book a Tour',action:()=>{addUsr('I want to visit');handleMsg('tour')}}
       ]);
     });
-  } else if(intent === 'pricing'){
-    addBot(data.faq.pricing, 900, ()=>{
+    return;
+  }
+
+  // ---- WORKSPACE TYPE INQUIRIES ----
+  if(intent==='hotdesk'){
+    lead.spaceType='Hot Desk / Flexi';
+    addBot(`<b>Hot Desks</b> start from <b>₹5,999/seat/month</b> — full amenities included! 🪑<br><br>How many seats does your team need?`,700,()=>{
+      if(lead.teamSize) pitchTour(); else showQR([{label:'Just me',action:()=>setSize(1)},{label:'2-3 people',action:()=>setSize(3)},{label:'5+ people',action:()=>setSize(5)}]);
+    });
+    if(lead.teamSize) return;
+    return;
+  }
+  if(intent==='dedicated'){
+    lead.spaceType='Dedicated Desk';
+    addBot(`<b>Dedicated Desks</b> start from <b>₹7,999/seat/month</b> — your own fixed desk with storage. 💺<br><br>How many seats are you looking at?`,700,()=>{
+      if(lead.teamSize) pitchTour(); else showQR([{label:'Just me',action:()=>setSize(1)},{label:'2-3 people',action:()=>setSize(3)},{label:'5+ people',action:()=>setSize(5)}]);
+    });
+    if(lead.teamSize) return;
+    return;
+  }
+  if(intent==='cabin'){
+    lead.spaceType='Private Team Cabin';
+    addBot(`<b>Private Team Cabins</b> (4–20 seats) start from <b>₹8,999/seat/month</b>. Custom team discounts are finalized during your center tour with our manager. 🏢<br><br>What's your team size?`,700,()=>{
+      if(lead.teamSize) pitchTour(); else showQR([{label:'4-6 people',action:()=>setSize(5)},{label:'8-10 people',action:()=>setSize(8)},{label:'12-20 people',action:()=>setSize(15)}]);
+    });
+    if(lead.teamSize) return;
+    return;
+  }
+  if(intent==='daypass'){
+    lead.spaceType='Day Pass';
+    addBot(`<b>Day Passes</b> are just <b>₹499/day</b> — no commitment, full amenities access! ☕<br><br>Want to book one for tomorrow, or would you prefer a free center tour first?`,700,()=>{
       showQR([
-        {label:'🔹 Test Tier 1', action:()=>selectTier(1)},
-        {label:'🔹 Test Tier 2', action:()=>selectTier(2)},
-        {label:'🔹 Test Tier 3', action:()=>selectTier(3)},
-        {label:'📊 ROI Calculator', action:()=>openROI()}
+        {label:'📅 Book a Tour',action:()=>{addUsr('Book a tour');pitchTour()}},
+        {label:'✅ Book Day Pass',action:()=>{addUsr('Book a day pass for tomorrow');confirmDayPass()}}
       ]);
     });
-  } else if(intent === 'timeline'){
-    addBot(data.faq.timeline, 800, ()=>{
+    return;
+  }
+
+  // ---- ALL PRICING ----
+  if(intent==='pricing'){
+    addBot(`Here's our transparent pricing — all plans include Wi-Fi, coffee, meeting rooms & power backup:
+      <div class="price-card">
+        <div class="price-row"><span class="p-label">🪑 Hot Desk / Flexi</span><span class="p-val">₹5,999/seat/mo</span></div>
+        <div class="price-row"><span class="p-label">💺 Dedicated Desk</span><span class="p-val">₹7,999/seat/mo</span></div>
+        <div class="price-row"><span class="p-label">🏢 Private Cabin (4-20)</span><span class="p-val">₹8,999/seat/mo</span></div>
+        <div class="price-row"><span class="p-label">🎟️ Day Pass</span><span class="p-val">₹499/day</span></div>
+      </div>
+      Which plan interests you? Custom enterprise discounts are available during center tours!`,900,()=>{
       showQR([
-        {label:'💰 See Pricing', action:()=>{addUsr('What about pricing?');handleConversation('pricing')}},
-        {label:'📅 Book a Call', action:()=>{addUsr('I want to book a call');handleConversation('book a call')}},
+        {label:'🪑 Hot Desk',action:()=>{addUsr('Hot Desk');handleMsg('hot desk')}},
+        {label:'💺 Dedicated',action:()=>{addUsr('Dedicated Desk');handleMsg('dedicated desk')}},
+        {label:'🏢 Private Cabin',action:()=>{addUsr('Private Cabin');handleMsg('cabin')}},
+        {label:'📅 Book a Tour',action:()=>{addUsr('I want to visit');handleMsg('tour')}}
       ]);
     });
-  } else if(intent === 'howItWorks'){
-    addBot(data.faq.howItWorks, 1000, ()=>{
+    return;
+  }
+
+  // ---- AMENITIES ----
+  if(intent==='amenities'){
+    addBot(`All plans include:<br>⚡ High-speed enterprise leased-line Wi-Fi<br>☕ Unlimited specialty coffee & tea<br>🖨️ Printing credits<br>📅 Meeting room access<br>🔋 Full power backup<br><br>Want to see it all in person? I can book a quick 15-min tour!`,800,()=>{
+      showQR([{label:'📅 Yes, book a tour!',action:()=>{addUsr('Yes, book a tour');pitchTour()}},{label:'💰 See pricing',action:()=>{addUsr('Show pricing');handleMsg('pricing')}}]);
+    });
+    return;
+  }
+
+  // ---- LOCATION ----
+  if(intent==='location'){
+    addBot(`Our primary hub is in <b>Vadodara's Central Business District</b>, with 7 partner locations across Gujarat. 📍<br><br>24/7 biometric access for active members. Shall I book you a visit?`,700,()=>{
+      showQR([{label:'📅 Book a Tour',action:()=>{addUsr('Book a tour');pitchTour()}},{label:'💰 Pricing',action:()=>{addUsr('Pricing?');handleMsg('pricing')}}]);
+    });
+    return;
+  }
+
+  // ---- TIMINGS ----
+  if(intent==='timings'){
+    addBot(`Front-desk tours & guest visits: <b>Mon–Sat, 9:00 AM – 7:30 PM</b>.<br>Active members get <b>24/7 biometric access</b>. 🔐<br><br>Want to schedule a walkthrough?`,700,()=>{
+      showQR([{label:'📅 Schedule Tour',action:()=>{addUsr('Schedule a tour');pitchTour()}},{label:'💰 Plans',action:()=>{addUsr('Plans?');handleMsg('pricing')}}]);
+    });
+    return;
+  }
+
+  // ---- TOUR / VISIT REQUEST ----
+  if(intent==='tour'||intent==='book_tour'){
+    if(!lead.spaceType&&!lead.teamSize){
+      addBot(`Absolutely! Before I book your tour — quick question: what kind of workspace are you looking for?`,600,()=>{
+        showQR([
+          {label:'🪑 Hot Desk',action:()=>{addUsr('Hot Desk');handleMsg('hot desk')}},
+          {label:'💺 Dedicated',action:()=>{addUsr('Dedicated Desk');handleMsg('dedicated desk')}},
+          {label:'🏢 Private Cabin',action:()=>{addUsr('Private Cabin');handleMsg('cabin')}},
+          {label:'🤷 Not sure yet',action:()=>{addUsr('Not sure yet, just exploring');lead.spaceType='Exploring';pitchTour()}}
+        ]);
+      });
+    } else {
+      pitchTour();
+    }
+    return;
+  }
+
+  // ---- OBJECTION HANDLING ----
+  if(intent==='objection'){
+    addBot(`Totally understand! Our pricing is <b>all-inclusive</b> — Wi-Fi, power, coffee, meeting rooms, housekeeping — zero hidden costs. 💡<br><br>Most teams save <b>40-60%</b> compared to a traditional office setup. Our center manager Rajesh can walk you through the exact savings during a quick tour!`,800,()=>{
+      showQR([{label:'📊 Show ROI',action:()=>openROI()},{label:'📅 Free Tour',action:()=>{addUsr('Book a tour');pitchTour()}}]);
+    });
+    return;
+  }
+
+  // ---- COMPARE TO TRADITIONAL ----
+  if(intent==='compare'){
+    addBot(`Great question! Here's a rough comparison for a 5-person team:
+      <div class="price-card">
+        <div class="price-row"><span class="p-label">🏢 Traditional Office (rent+bills+wifi+tea)</span><span class="p-val" style="color:var(--wa-red)">~₹75,000/mo</span></div>
+        <div class="price-row"><span class="p-label">✅ Nexus Dedicated (all-inclusive)</span><span class="p-val">₹39,995/mo</span></div>
+        <div class="price-row"><span class="p-label">💰 Monthly Savings</span><span class="p-val" style="color:var(--wa-gold)">~₹35,000 (47%)</span></div>
+      </div>
+      Our manager Rajesh can share your custom cost comparison during a center tour!`,900,()=>{
+      showQR([{label:'📅 Book a Tour',action:()=>{addUsr('Book a tour');pitchTour()}},{label:'📊 ROI Calculator',action:()=>openROI()}]);
+    });
+    return;
+  }
+
+  // ---- PARKING ----
+  if(intent==='parking'){
+    addBot(`Yes! We offer <b>dedicated two-wheeler & four-wheeler parking</b> at the center. Details and availability can be confirmed during your visit. 🅿️<br><br>Shall I book a tour?`,700,()=>{
+      showQR([{label:'📅 Yes, book a tour',action:()=>{addUsr('Book tour');pitchTour()}}]);
+    });
+    return;
+  }
+
+  // ---- ENTERPRISE ----
+  if(intent==='enterprise'){
+    lead.spaceType='Custom Managed Office';
+    addBot(`For larger teams (20+ seats), we offer <b>fully customized managed office solutions</b> — custom layouts, branding, and enterprise discounts. 🏗️<br><br>Pricing starts from ₹8,999/seat but is heavily discounted for bulk. Our Center Manager Rajesh will prepare a tailored proposal during your tour. What's your team size?`,800,()=>{
+      if(lead.teamSize) pitchTour(); else showQR([{label:'20-30',action:()=>setSize(25)},{label:'30-50',action:()=>setSize(40)},{label:'50+',action:()=>setSize(50)}]);
+    });
+    return;
+  }
+
+  // ---- FAREWELL ----
+  if(intent==='farewell'){
+    addBot(`You're welcome! 😊 If you need anything later, just message us anytime — I'm available 24/7 right here on WhatsApp. Looking forward to hosting you at Nexus! 🌟`,600,()=>{
+      showQR([{label:'📅 Book a Tour',action:()=>{addUsr('Book a tour');pitchTour()}},{label:'💰 Pricing',action:()=>{addUsr('Pricing?');handleMsg('pricing')}}]);
+    });
+    return;
+  }
+
+  // ---- TEAM SIZE AS DIRECT INPUT ----
+  if(lead.teamSize && (lead.state==='type_known'||lead.spaceType)){
+    pitchTour();
+    return;
+  }
+  if(lead.teamSize && !lead.spaceType){
+    const rec=recommendSpace(lead.teamSize);
+    lead.spaceType=rec.type;
+    addBot(`Got it — team of <b>${lead.teamSize}</b>! I'd recommend our <b>${rec.type}</b> starting from <b>${rec.price}/seat/month</b>. 👌`,700,()=>{pitchTour()});
+    return;
+  }
+
+  // ---- FALLBACK ----
+  addBot(`Great question! That's something our Center Manager Rajesh can best address during your tour. Shall I book a quick 15-min walkthrough?`,700,()=>{
+    showQR([
+      {label:'📅 Book a Tour',action:()=>{addUsr('Yes, book a tour');pitchTour()}},
+      {label:'💰 See Pricing',action:()=>{addUsr('Show pricing');handleMsg('pricing')}},
+      {label:'📋 Amenities',action:()=>{addUsr('What amenities?');handleMsg('amenities')}}
+    ]);
+  });
+}
+
+// ============================================================
+// STEP 2: TOUR PITCH
+// ============================================================
+function pitchTour(){
+  lead.state='tour_pitched';
+  const rec=lead.spaceType?lead.spaceType:'a suitable workspace';
+  const sizeText=lead.teamSize?` for your team of ${lead.teamSize}`:'';
+  addBot(`Perfect${sizeText}! 🎉 Our center manager <b>Rajesh</b> will have the exact ${rec} layout and your custom quotation ready during a quick <b>15-min walkthrough</b>.<br><br>Which slot works for you?
+    <div class="sl-grid">
+      <button class="sl-btn" onclick="confirmTour('Tomorrow at 11:30 AM')"><span>📅 Tomorrow at 11:30 AM</span><span style="font-size:10px;opacity:.7">Available</span></button>
+      <button class="sl-btn" onclick="confirmTour('Tomorrow at 4:00 PM')"><span>📅 Tomorrow at 4:00 PM</span><span style="font-size:10px;opacity:.7">Available</span></button>
+    </div>`,800);
+}
+
+// ============================================================
+// STEP 3: TOUR CONFIRMATION & HANDOFF
+// ============================================================
+function confirmTour(slot){
+  sfx('click');lead.tourSlot=slot;lead.state='confirmed';hideQR();
+  addUsr('Selected: '+slot);
+  addBot(`✅ <b>Tour Confirmed!</b>
+    <div class="confirm-card">
+      <div class="cc-title">🎫 YOUR TOUR DETAILS</div>
+      <div class="cc-row"><span>📅 When:</span><span style="font-weight:700;color:var(--wa-text)">${slot}</span></div>
+      <div class="cc-row"><span>📍 Where:</span><span style="font-weight:700;color:var(--wa-text)">Nexus Vadodara CBD</span></div>
+      <div class="cc-row"><span>👤 Host:</span><span style="font-weight:700;color:var(--wa-text)">Rajesh (Center Manager)</span></div>
+      ${lead.spaceType?`<div class="cc-row"><span>🪑 Interest:</span><span style="font-weight:700;color:var(--wa-text)">${lead.spaceType}</span></div>`:''}
+      ${lead.teamSize?`<div class="cc-row"><span>👥 Team Size:</span><span style="font-weight:700;color:var(--wa-text)">${lead.teamSize} seats</span></div>`:''}
+    </div>
+    Your guest pass is being prepared. See you then! 🙌`,900,()=>{
+    // Webhook simulation
+    addBot(`⚡ <b>Manager Notified:</b>
+      <div class="al-c"><div class="al-i">🔔</div><div class="al-b"><div class="al-t">AUTOMATED CRM ALERT</div>Center Manager Rajesh has been notified. A calendar invite + location pin will be sent to your WhatsApp shortly.<div style="font-size:9.5px;color:var(--wa-text2);margin-top:3px">Status: Webhook dispatched (0.6s)</div></div></div>`,800,()=>{
       showQR([
-        {label:'🔹 See Live Demo', action:()=>{addUsr('Show me the demo');showTierMenu()}},
-        {label:'💰 Pricing', action:()=>{addUsr('What does it cost?');handleConversation('pricing')}},
-        {label:'📊 Client Results', action:()=>{addUsr('Show me results');handleConversation('results')}}
+        {label:'🔄 Restart Demo',action:()=>resetChat()},
+        {label:'📊 ROI Calculator',action:()=>openROI()},
+        {label:'⚡ View Webhook',action:()=>openWebhook()}
       ]);
     });
-  } else if(intent === 'results'){
-    addBot(data.faq.results, 900, ()=>{
-      showQR([
-        {label:'💰 See Plans', action:()=>{addUsr('Show me plans');handleConversation('pricing')}},
-        {label:'📅 Book Demo', action:()=>{addUsr('Book a demo');handleConversation('booking')}},
-        {label:'🔹 Try Live Demo', action:()=>{addUsr('Let me try the demo');showTierMenu()}}
-      ]);
-    });
-  } else if(intent === 'objection'){
-    addBot(data.faq.objection, 900, ()=>{
-      showQR([
-        {label:'📊 Show ROI', action:()=>openROI()},
-        {label:'📅 Free Consultation', action:()=>{addUsr('Book a free consultation');handleConversation('booking')}},
-        {label:'🔹 See Demo First', action:()=>{addUsr('Let me see the demo');showTierMenu()}}
-      ]);
-    });
-  } else if(intent === 'booking'){
-    addBot(`📅 <b>Let's get you booked!</b><br><br>I have the following available slots for a strategy call with our senior AI architect:<div class="sl-grid"><button class="sl-btn" onclick="confirmSlot('Tomorrow at 11:00 AM')"><span>📅 Tomorrow at 11:00 AM</span><span style="font-size:10px;opacity:.7">Available</span></button><button class="sl-btn" onclick="confirmSlot('Tomorrow at 04:00 PM')"><span>📅 Tomorrow at 04:00 PM</span><span style="font-size:10px;opacity:.7">Available</span></button><button class="sl-btn" onclick="confirmSlot('Friday at 02:30 PM')"><span>📅 Friday at 02:30 PM</span><span style="font-size:10px;opacity:.7">Available</span></button></div>`, 900);
-  } else if(intent === 'custom'){
-    addBot(data.faq.custom, 800, ()=>{
-      showQR([
-        {label:'💰 Pricing first', action:()=>{addUsr('Tell me pricing first');handleConversation('pricing')}},
-        {label:'🔹 See demo', action:()=>{addUsr('Show me the demo');showTierMenu()}}
-      ]);
-    });
-  } else if(intent === 'farewell'){
-    addBot(`You're welcome! 😊<br><br>If you have any more questions later, just message us anytime — I'm available 24/7!<br><br>🌟 <b>Here's what you can do next:</b>`, 700, ()=>{
-      showQR([
-        {label:'📅 Book a Call', action:()=>{addUsr('Book a call');handleConversation('booking')}},
-        {label:'🔹 Explore Demo', action:()=>{addUsr('Show me the demo');showTierMenu()}},
-        {label:'🚀 Get Proposal', action:()=>openProposal()}
-      ]);
-    });
-  } else if(intent === 'tier1'){ selectTier(1); }
-  else if(intent === 'tier2'){ selectTier(2); }
-  else if(intent === 'tier3'){ selectTier(3); }
-  else if(curTier === 3){
-    processNLP(text);
+  });
+}
+
+function confirmDayPass(){
+  lead.state='confirmed';lead.tourSlot='Day Pass Tomorrow';
+  addBot(`✅ <b>Day Pass Confirmed for Tomorrow!</b>
+    <div class="confirm-card">
+      <div class="cc-title">🎟️ DAY PASS DETAILS</div>
+      <div class="cc-row"><span>📅 Date:</span><span style="font-weight:700;color:var(--wa-text)">Tomorrow</span></div>
+      <div class="cc-row"><span>📍 Center:</span><span style="font-weight:700;color:var(--wa-text)">Nexus Vadodara CBD</span></div>
+      <div class="cc-row"><span>💰 Price:</span><span style="font-weight:700;color:var(--wa-accent)">₹499</span></div>
+      <div class="cc-row"><span>⏰ Access:</span><span style="font-weight:700;color:var(--wa-text)">9 AM – 7:30 PM</span></div>
+    </div>
+    Just walk in and mention this booking at reception. Enjoy your day at Nexus! ☕`,800,()=>{
+    showQR([{label:'🔄 Restart Demo',action:()=>resetChat()},{label:'💰 Monthly Plans',action:()=>{addUsr('Monthly plans?');handleMsg('pricing')}}]);
+  });
+}
+
+function setSize(n){
+  lead.teamSize=n;
+  addUsr(n===1?'Just me':'Team of '+n);
+  if(lead.spaceType){
+    pitchTour();
   } else {
-    // Intelligent fallback
-    addBot(`I understand you're asking about: "<i>${esc(text)}</i>"<br><br>Let me help! Here's what I can assist with:`, 700, ()=>{
-      showQR([
-        {label:'💰 Pricing', action:()=>{addUsr('Tell me about pricing');handleConversation('pricing')}},
-        {label:'⚙️ How it works', action:()=>{addUsr('How does it work?');handleConversation('how it works')}},
-        {label:'📊 Results', action:()=>{addUsr('Show me results');handleConversation('results')}},
-        {label:'📅 Book a Call', action:()=>{addUsr('I want to book a call');handleConversation('booking')}},
-        {label:'🔹 See Demo', action:()=>{addUsr('Show me the demo');showTierMenu()}}
-      ]);
-    });
+    const rec=recommendSpace(n);
+    lead.spaceType=rec.type;
+    addBot(`Got it — ${n===1?'solo workspace':'team of '+n}! I'd recommend our <b>${rec.type}</b> starting from <b>${rec.price}/seat/month</b>. 👌`,600,()=>{pitchTour()});
   }
 }
 
 // ============================================================
-// SEND MESSAGE HANDLER
+// SEND MESSAGE
 // ============================================================
 function sendMsg(){
-  const inp=document.getElementById('userInp');
-  const val=inp.value.trim();
-  if(!val)return;
+  const inp=document.getElementById('userInp');const val=inp.value.trim();if(!val)return;
   inp.value='';
-  // Reset input toggle
-  document.getElementById('sendBtn').style.display='none';
-  document.getElementById('micBtn').style.display='flex';
-  hideQR();
-  addUsr(val);
-  handleConversation(val);
+  document.getElementById('sendBtn').style.display='none';document.getElementById('micBtn').style.display='flex';
+  hideQR();addUsr(val);handleMsg(val);
 }
 
 // ============================================================
-// VOICE RECORDING SIMULATION
+// VOICE RECORDING
 // ============================================================
 function toggleVoiceRecord(){
   if(!isRec){
-    // Start recording
-    isRec=true;recSec=0;
-    const micBtn=document.getElementById('micBtn');
-    micBtn.classList.add('recording');
-    micBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
-    // Show record timer in footer
-    const ftr=document.querySelector('.ftr');
-    const timer=document.createElement('div');timer.className='rec-timer';timer.id='recTimerEl';timer.innerText='0:00';
-    const dot=document.createElement('div');dot.className='rec-dot';dot.id='recDotEl';
-    ftr.insertBefore(dot,ftr.firstChild);
-    ftr.insertBefore(timer,dot.nextSibling);
-    // Hide input area
-    document.querySelector('.inp-wrap').style.display='none';
-    document.getElementById('sendBtn').style.display='none';
-
+    isRec=true;recSec=0;const mb=document.getElementById('micBtn');mb.classList.add('recording');
+    mb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+    const f=document.querySelector('.ftr');const t=document.createElement('div');t.className='rec-timer';t.id='recTimerEl';t.innerText='0:00';
+    const d=document.createElement('div');d.className='rec-dot';d.id='recDotEl';
+    f.insertBefore(d,f.firstChild);f.insertBefore(t,d.nextSibling);
+    document.querySelector('.inp-wrap').style.display='none';document.getElementById('sendBtn').style.display='none';
     sfx('click');
-    recTimer=setInterval(()=>{
-      recSec++;
-      const m=Math.floor(recSec/60),s=recSec%60;
-      document.getElementById('recTimerEl').innerText=`${m}:${s<10?'0'+s:s}`;
-    },1000);
+    recTimer=setInterval(()=>{recSec++;const m=Math.floor(recSec/60),s=recSec%60;document.getElementById('recTimerEl').innerText=`${m}:${s<10?'0'+s:s}`},1000);
   } else {
-    // Stop recording — send voice note
-    isRec=false;
-    clearInterval(recTimer);
-    const dur=recSec;
-    recSec=0;
-    const micBtn=document.getElementById('micBtn');
-    micBtn.classList.remove('recording');
-    micBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>';
-    // Cleanup timer UI
+    isRec=false;clearInterval(recTimer);const dur=recSec;recSec=0;
+    const mb=document.getElementById('micBtn');mb.classList.remove('recording');
+    mb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>';
     const te=document.getElementById('recTimerEl');if(te)te.remove();
     const de=document.getElementById('recDotEl');if(de)de.remove();
     document.querySelector('.inp-wrap').style.display='flex';
-    // Toggle mic/send
-    const inp=document.getElementById('userInp');
-    const hasText=inp.value.trim().length>0;
-    document.getElementById('sendBtn').style.display=hasText?'flex':'none';
-    document.getElementById('micBtn').style.display=hasText?'none':'flex';
-
-    const durStr=dur<1?'0:03':`0:${dur<10?'0'+dur:dur>59?'59':dur}`;
-    sendVoiceNote(durStr);
+    const inp=document.getElementById('userInp');const h=inp.value.trim().length>0;
+    document.getElementById('sendBtn').style.display=h?'flex':'none';document.getElementById('micBtn').style.display=h?'none':'flex';
+    sendVoiceNote(dur<1?'0:03':`0:${dur<10?'0'+dur:dur>59?'59':dur}`);
   }
 }
-
 function sendVoiceNote(dur){
-  sfx('sent');
-  const c=document.getElementById('chat');
-  const vnId='vn_'+Date.now();
-  // Generate random waveform bar heights
-  let bars='';
-  for(let i=0;i<16;i++){
-    const h=20+Math.floor(Math.random()*80);
-    bars+=`<div class="vn-bar" style="height:${h}%"></div>`;
-  }
+  sfx('sent');const c=document.getElementById('chat');const vnId='vn_'+Date.now();
+  let bars='';for(let i=0;i<16;i++){bars+=`<div class="vn-bar" style="height:${20+Math.floor(Math.random()*80)}%"></div>`}
   const d=document.createElement('div');d.className='msg-row usr';
   d.innerHTML=`<div class="bub"><div class="vn"><button class="vn-play" onclick="playVN('${vnId}',this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><div class="vn-wave" id="${vnId}">${bars}<div class="vn-progress"></div></div><span class="vn-dur">${dur}</span></div><div class="meta"><span>${ts()}</span><span class="tck"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M.41 13.41L6 19l1.41-1.41L1.83 12zm4.24-4.24L10.24 14.8l1.42-1.42L6.07 7.75zM18.41 5.59L17 7l5 5 1.41-1.41zM11.41 12.59L10 14l5 5 1.41-1.41z"/></svg></span></div></div>`;
-  c.appendChild(d);scroll();
-  hideQR();
-
-  // Process as NLP input
-  curTier=3;
-  const data=IND[curInd];
-
-  // Show "transcribing" then AI extraction
-  addBot(`🎤 <b>Voice Note Received!</b> Transcribing audio...<br><br><i style="color:var(--wa-text2)">"${data.preset}"</i>`, 1200, ()=>{
-    processNLP(data.preset);
+  c.appendChild(d);scroll();hideQR();
+  addBot(`🎤 <b>Voice Note Received!</b> Transcribing...<br><br><i style="color:var(--wa-text2)">"Humein 8 logon ke liye private cabin chahiye Vadodara mein, budget lagbhag 70-80 hazaar hai"</i>`,1200,()=>{
+    lead.teamSize=8;lead.spaceType='Private Team Cabin';
+    addBot(`Got it — <b>team of 8</b>, <b>Private Team Cabin</b>, budget around <b>₹70-80K</b>. Cabins start from ₹8,999/seat/month. 👌<br><br>Our manager Rajesh can prepare a custom layout + enterprise discount for your tour!`,700,()=>{pitchTour()});
   });
 }
-
 function playVN(id,btn){
-  sfx('click');
-  const wave=document.getElementById(id);
-  const bars=wave.querySelectorAll('.vn-bar');
-  const prog=wave.querySelector('.vn-progress');
-  if(vnPlaying[id]){
-    clearInterval(vnPlaying[id]);delete vnPlaying[id];
-    btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-    bars.forEach(b=>b.classList.remove('act'));
-    prog.style.width='0%';
-    return;
-  }
+  sfx('click');const wave=document.getElementById(id);const bars=wave.querySelectorAll('.vn-bar');const prog=wave.querySelector('.vn-progress');
+  if(vnPlaying[id]){clearInterval(vnPlaying[id]);delete vnPlaying[id];btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';bars.forEach(b=>b.classList.remove('act'));prog.style.width='0%';return}
   btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
   let step=0;const total=bars.length;
-  vnPlaying[id]=setInterval(()=>{
-    if(step>=total){
-      clearInterval(vnPlaying[id]);delete vnPlaying[id];
-      btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-      bars.forEach(b=>b.classList.remove('act'));
-      prog.style.width='0%';
-      return;
-    }
-    bars[step].classList.add('act');
-    prog.style.width=((step+1)/total*100)+'%';
-    step++;
-  },180);
+  vnPlaying[id]=setInterval(()=>{if(step>=total){clearInterval(vnPlaying[id]);delete vnPlaying[id];btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';bars.forEach(b=>b.classList.remove('act'));prog.style.width='0%';return}bars[step].classList.add('act');prog.style.width=((step+1)/total*100)+'%';step++},180);
 }
-
-// ============================================================
-// TIER WORKFLOWS
-// ============================================================
-function showTierMenu(){
-  const d=IND[curInd];
-  addBot(`${d.welcome}<br><br>👇 <b>Select a Tier to test live:</b><div class="btn-grp"><button class="abtn" onclick="selectTier(1)"><span>${d.t1}</span><span class="pr">₹12,000</span></button><button class="abtn" onclick="selectTier(2)"><span>${d.t2}</span><span class="pr">₹22,000</span></button><button class="abtn" onclick="selectTier(3)"><span>${d.t3}</span><span class="pr">₹45,000+</span></button></div>`,500);
-}
-
-function selectTier(n){
-  sfx('click');curTier=n;hideQR();
-  const d=IND[curInd];
-  if(n===1){addUsr(d.t1+' (₹12k)');runT1()}
-  else if(n===2){addUsr(d.t2+' (₹22k)');runT2()}
-  else{addUsr(d.t3+' (₹45k+)');runT3()}
-}
-
-function runT1(){
-  const d=IND[curInd];
-  addBot(`⚡ <b>Instant Lead Response Activated!</b><br><br>Thank you for reaching out. Here is our official digital guide & brochure:<div class="pdf-c"><div class="pdf-i">PDF</div><div class="pdf-d"><div class="pdf-t">${d.brochure}</div><div class="pdf-s">1.4 MB • Interactive PDF</div></div><button class="pdf-b" onclick="openGM('📄 PDF Preview','Official catalog & pricing guide for ${esc(d.botTitle)}. Includes feature breakdown, integration specs, and case studies. Download link sent to WhatsApp.')">View</button></div>`,800,()=>{
-    addBot(`📊 <b>CRM Integration Log:</b><div class="json-c"><div class="json-h"><span>⚡ GOOGLE SHEETS WEBHOOK</span><span style="color:#00e676">200 OK</span></div>{<br>&nbsp;&nbsp;<span class="jk">"status"</span>: <span class="js">"SUCCESS"</span>,<br>&nbsp;&nbsp;<span class="jk">"latency"</span>: <span class="jn">"0.8s"</span>,<br>&nbsp;&nbsp;<span class="jk">"sheet"</span>: <span class="js">"ASH_Leads_2026"</span>,<br>&nbsp;&nbsp;<span class="jk">"industry"</span>: <span class="js">"${d.botTitle}"</span>,<br>&nbsp;&nbsp;<span class="jk">"row"</span>: <span class="jn">#482</span>,<br>&nbsp;&nbsp;<span class="jk">"brochure_sent"</span>: <span class="jb">true</span><br>}</div><div style="margin-top:8px">✅ <b>Data Saved to Google Sheets in 0.8s!</b></div>`,800,()=>{
-      showQR([
-        {label:'👉 Test Tier 2', action:()=>selectTier(2)},
-        {label:'👉 Test Tier 3', action:()=>selectTier(3)},
-        {label:'💬 Ask a question', action:()=>{document.getElementById('userInp').focus()}}
-      ]);
-    });
-  });
-}
-
-function runT2(){
-  addBot(`📅 <b>Automated Appointment Booking</b><br><br>Our solution architect has reserved demo slots for you. Select your preferred time:<div class="sl-grid"><button class="sl-btn" onclick="confirmSlot('Tomorrow at 11:00 AM')"><span>📅 Tomorrow at 11:00 AM</span><span style="font-size:10px;opacity:.7">Available</span></button><button class="sl-btn" onclick="confirmSlot('Tomorrow at 04:00 PM')"><span>📅 Tomorrow at 04:00 PM</span><span style="font-size:10px;opacity:.7">Available</span></button><button class="sl-btn" onclick="confirmSlot('Saturday at 02:30 PM')"><span>📅 Saturday at 02:30 PM</span><span style="font-size:10px;opacity:.7">Available</span></button></div>`,900);
-}
-
-function confirmSlot(slot){
-  sfx('click');addUsr('Selected: '+slot);
-  addBot(`✅ <b>Appointment Confirmed!</b><br><br>📅 <b>Time:</b> ${slot}<br>👤 <b>Host:</b> Senior Solution Architect<br>📍 <b>Location:</b> Innovation Hub / Google Meet<br><br><button class="abtn" style="justify-content:center" onclick="openGM('📍 Location Pin','Google Maps: BKC Tech Park, Level 5, Mumbai 400051. Calendar invite + navigation link sent via WhatsApp.')">📍 View Location Pin</button>`,900,()=>{
-    addBot(`⚡ <b>Automated Reminder Queued:</b><div class="al-c"><div class="al-i">🔔</div><div class="al-b"><div class="al-t">1-HOUR WHATSAPP REMINDER</div>"⏰ <i>Reminder: Your session with ASH Solutions is in 1 hour (${slot}). Reply 'RESCHEDULE' to change.</i>"<div style="font-size:9.5px;color:var(--wa-text2);margin-top:3px">Status: Queued on WhatsApp Cloud API</div></div></div>`,800,()=>{
-      showQR([
-        {label:'👉 Test Tier 3 (AI NLP)', action:()=>selectTier(3)},
-        {label:'🔄 Test Tier 1', action:()=>selectTier(1)},
-        {label:'💬 Ask about pricing', action:()=>{addUsr('What are the pricing plans?');handleConversation('pricing')}}
-      ]);
-    });
-  });
-}
-
-function runT3(){
-  const d=IND[curInd];
-  addBot(`🧠 <b>AI Natural Language Parser</b><br><br>Type any unstructured message in Hinglish below, or try a preset:<div class="pc-wrap"><div class="pc" onclick="triggerPreset()">💬 "${d.preset}"</div><div class="pc" onclick="triggerVoicePreset()">🎤 <b>[Send Simulated Voice Note]</b></div></div>`,900);
-}
-
-function triggerPreset(){
-  sfx('click');const d=IND[curInd];addUsr(d.preset);processNLP(d.preset);
-}
-function triggerVoicePreset(){
-  sfx('click');sendVoiceNote('0:14');
-}
-
-function processNLP(text){
-  const d=IND[curInd];
-  showTyp();
-  setTimeout(()=>{
-    hideTyp();sfx('recv');
-    const c=document.getElementById('chat');
-    const msg=document.createElement('div');msg.className='msg-row bot';
-    msg.innerHTML=`<div class="bub"><div class="ls-badge">🔥 HOT LEAD • SCORE 96/100</div><br>🤖 <b>AI DATA EXTRACTED</b><div class="json-c"><div class="json-h"><span>🧠 ASH NLP v4.2</span><span style="color:var(--wa-purple)">CONFIDENCE: 98.4%</span></div>{<br>&nbsp;&nbsp;<span class="jk">"client_name"</span>: <span class="js">"Lead User"</span>,<br>&nbsp;&nbsp;<span class="jk">"industry"</span>: <span class="js">"${d.botTitle}"</span>,<br>&nbsp;&nbsp;<span class="jk">"budget"</span>: <span class="js">"${d.fields.budget}"</span>,<br>&nbsp;&nbsp;<span class="jk">"location"</span>: <span class="js">"${d.fields.location}"</span>,<br>&nbsp;&nbsp;<span class="jk">"config"</span>: <span class="js">"${d.fields.config}"</span>,<br>&nbsp;&nbsp;<span class="jk">"intent"</span>: <span class="js">"${d.fields.intent}"</span>,<br>&nbsp;&nbsp;<span class="jk">"agent"</span>: <span class="js">"${d.fields.agent}"</span><br>}</div><div style="margin-top:6px;font-size:11px;color:var(--wa-text2)">⚡ Pushed to CRM & Sales Dashboard instantly.</div><div class="meta"><span>${ts()}</span></div></div>`;
-    c.appendChild(msg);scroll();
-    showQR([
-      {label:'🔄 Restart Demo', action:()=>resetChat()},
-      {label:'💰 See Pricing', action:()=>{addUsr('Show me pricing');handleConversation('pricing')}},
-      {label:'📅 Book a Call', action:()=>{addUsr('Book a strategy call');handleConversation('booking')}}
-    ]);
-  },1400);
-}
-
-// ============================================================
-// INDUSTRY SWITCHER
-// ============================================================
-function switchIndustry(k){curInd=k;resetChat()}
 
 // ============================================================
 // INIT & RESET
 // ============================================================
 function initChat(){
   const c=document.getElementById('chat');
-  const d=IND[curInd];
-  document.getElementById('botTitle').innerHTML=d.botTitle+' <span class="vb"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>';
+  const today=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
+  c.innerHTML=`<div class="date-badge">${today}</div><div class="sys-badge">⚡ AURA AI — NEXUS COWORKING DEMO</div>`;
+  lead={state:'new',spaceType:null,teamSize:null,tourSlot:null};
 
-  // Date + System Badge
-  const today=new Date();
-  const dateStr=today.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
-  c.innerHTML=`<div class="date-badge">${dateStr}</div><div class="sys-badge">${d.badge}</div>`;
-
-  // Welcome + Tier Menu
-  addBot(d.welcome+'<br><br>👇 <b>Select a Tier to test live simulation, or just ask me anything!</b><div class="btn-grp"><button class="abtn" onclick="selectTier(1)"><span>'+d.t1+'</span><span class="pr">₹12,000</span></button><button class="abtn" onclick="selectTier(2)"><span>'+d.t2+'</span><span class="pr">₹22,000</span></button><button class="abtn" onclick="selectTier(3)"><span>'+d.t3+'</span><span class="pr">₹45,000+</span></button></div>',400,()=>{
+  addBot(`Hey! 👋 I'm <b>Aura</b>, your AI booking assistant at <b>Nexus Coworking & Managed Spaces</b>.<br><br>Whether you need a hot desk, dedicated seat, or a private team cabin — I can share pricing and book you a center tour in seconds!
+    <div class="btn-grp">
+      <button class="abtn" onclick="addUsr('Hot Desk pricing?');handleMsg('hot desk')"><span>🪑 Hot Desk / Flexi</span><span class="pr">₹5,999/mo</span></button>
+      <button class="abtn" onclick="addUsr('Dedicated Desk');handleMsg('dedicated desk')"><span>💺 Dedicated Desk</span><span class="pr">₹7,999/mo</span></button>
+      <button class="abtn" onclick="addUsr('Private Cabin');handleMsg('cabin')"><span>🏢 Private Team Cabin</span><span class="pr">₹8,999/mo</span></button>
+      <button class="abtn" onclick="addUsr('Day Pass');handleMsg('day pass')"><span>🎟️ Day Pass</span><span class="pr">₹499/day</span></button>
+    </div>`,500,()=>{
     showQR([
-      {label:'👋 Hi!', action:()=>{addUsr('Hi!');handleConversation('hello')}},
-      {label:'💰 Pricing?', action:()=>{addUsr('What are your pricing plans?');handleConversation('pricing')}},
-      {label:'⚙️ How it works?', action:()=>{addUsr('How does it work?');handleConversation('how it works')}},
-      {label:'📊 Results?', action:()=>{addUsr('Show me client results');handleConversation('results')}}
+      {label:'👋 Hi!',action:()=>{addUsr('Hi!');handleMsg('hello')}},
+      {label:'📋 All Plans',action:()=>{addUsr('Show all pricing');handleMsg('pricing')}},
+      {label:'📍 Location?',action:()=>{addUsr('Where is the center?');handleMsg('location')}},
+      {label:'📅 Book a Tour',action:()=>{addUsr('I want to book a tour');handleMsg('tour')}}
     ]);
   });
 }
-
-function resetChat(){
-  sfx('click');curTier=null;hideQR();
-  document.getElementById('chat').innerHTML='';
-  initChat();
-}
+function resetChat(){sfx('click');hideQR();document.getElementById('chat').innerHTML='';initChat()}
 
 // ============================================================
 // MODALS
@@ -931,17 +780,17 @@ function openWebhook(){sfx('click');document.getElementById('whTs').innerText=ne
 function openProposal(){sfx('click');document.getElementById('proposalModal').style.display='flex'}
 function openGM(t,b){document.getElementById('gmT').innerText=t;document.getElementById('gmB').innerHTML=b;document.getElementById('genModal').style.display='flex'}
 function closeM(id){document.getElementById(id).style.display='none'}
-function simAttach(){sfx('click');openGM('📎 Attachment Simulation','In production, users can attach images, PDFs, invoices, and voice clips directly on WhatsApp. Our AI vision engine processes documents instantly!')}
+function simAttach(){sfx('click');openGM('📎 Attachment Simulation','In production, prospects can attach floor plan requests, team photos, or company docs. Aura processes these and routes to the center manager automatically.')}
 
 function calcROI(){
-  const l=parseInt(document.getElementById('roiLeads').value)||400;
-  const d=parseInt(document.getElementById('roiDeal').value)||50000;
-  const r=parseFloat(document.getElementById('roiClose').value)||.05;
+  const l=parseInt(document.getElementById('roiLeads').value)||300;
+  const d=parseInt(document.getElementById('roiDeal').value)||96000;
+  const r=parseFloat(document.getElementById('roiClose').value)||.15;
   const rt=document.getElementById('roiResp').value;
-  const lr=Math.round(l*.35),hs=Math.round(l*.3),ed=Math.round(lr*r),rv=ed*d;
-  document.getElementById('roiRT').innerText=`${rt} hrs ➔ 0.8s⚡`;
+  const lr=Math.round(l*.35),tours=Math.round(lr*.6),ed=Math.round(tours*r),rv=ed*d;
+  document.getElementById('roiRT').innerText=`${rt} hrs → 0.8s⚡`;
   document.getElementById('roiLR').innerText=`+${lr}`;
-  document.getElementById('roiHS').innerText=hs;
+  document.getElementById('roiTours').innerText=tours;
   document.getElementById('roiED').innerText=ed;
   document.getElementById('roiRV').innerText=`₹${rv.toLocaleString('en-IN')}`;
 }
